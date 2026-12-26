@@ -1,6 +1,8 @@
 ---
 type: project
 slug: case-study-skill
+category: tools
+keywords: [作品集, 案例分析, 复盘, portfolio, case study]
 title: Case Study Generator
 title_zh: Case Study 生成器
 oneLiner: "A Claude Code skill that creates polished, interactive case study pages from project materials"

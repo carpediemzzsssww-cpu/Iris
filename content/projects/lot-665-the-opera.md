@@ -1,6 +1,8 @@
 ---
 type: project
 slug: lot-665-the-opera
+category: objects
+keywords: [音乐剧, 八音盒, 歌剧魅影, 机械, 发条, 巴黎, Phantom of the Opera, music box, Paris]
 title: "Lot 665 · The Opera"
 title_zh: "Lot 665 · 歌剧魅影音乐盒"
 oneLiner: "An 1881 Paris music box: wind it up, and a tiny opera house performs inside"

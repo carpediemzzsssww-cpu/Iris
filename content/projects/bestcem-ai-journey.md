@@ -1,6 +1,8 @@
 ---
 type: project
 slug: bestcem-ai-journey
+category: tools
+keywords: [客户体验, 旅程图, CEM, customer journey, mapping]
 title: AI Customer Journey Generator
 title_zh: AI 客户旅程生成器
 oneLiner: An AI feature that generates customer journey maps in 15 minutes instead of hours

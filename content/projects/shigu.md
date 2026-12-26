@@ -1,6 +1,8 @@
 ---
 type: project
 slug: shigu
+category: tools
+keywords: [古文字, 汉字, 古汉语, 学习, 甲骨文, Chinese, paleography, learning]
 title: "Shigu: Ancient Script Flashcards"
 title_zh: 识古｜古文字识读记忆
 oneLiner: An offline iPhone flashcard app for reading ancient Chinese script before the exam

@@ -1,6 +1,8 @@
 ---
 type: project
 slug: ai-daily-digest
+category: tools
+keywords: [新闻, 自动简报, 邮件, 订阅, 播客, newsletter, podcast, email]
 title: AI Daily Digest
 title_zh: AI Daily Digest
 oneLiner: "Bilingual AI news email tracking 25 builders and 5 podcasts, delivered daily to your inbox"

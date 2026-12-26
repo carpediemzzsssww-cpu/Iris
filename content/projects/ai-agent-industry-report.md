@@ -1,6 +1,8 @@
 ---
 type: project
 slug: ai-agent-industry-report
+category: research
+keywords: [人工智能, 智能体, 行业报告, market research, landscape]
 title: AI Agent Industry Report
 title_zh: AI Agent 行业报告
 oneLiner: "2025–2026 AI Agent industry landscape: players, use cases, and where it's heading"

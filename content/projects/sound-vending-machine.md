@@ -1,6 +1,8 @@
 ---
 type: project
 slug: sound-vending-machine
+category: objects
+keywords: [音乐, 自动售货机, 投币, 歌曲, 罐头, song, music, vending]
 title: Sound Vending Machine
 title_zh: Sound Vending Machine｜音乐自动贩卖机
 oneLiner: Drop in a coin, take home a can of music, and leave a song for a stranger

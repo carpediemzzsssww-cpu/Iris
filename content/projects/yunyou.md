@@ -1,6 +1,8 @@
 ---
 type: project
 slug: yunyou
+category: tools
+keywords: [机票, 旅行, 比价, 价格, 行程, travel, flights, airfare]
 title: Yunyou
 title_zh: 云游
 oneLiner: An AI agent that tells you when to buy flights — not just where to search

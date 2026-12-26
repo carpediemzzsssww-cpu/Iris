@@ -1,5 +1,9 @@
 // ================================================
-// Projects Page JavaScript
+// Projects: a catalogue of works
+// - Works are grouped by the month they were made (Latest), numbered in the order they were
+//   made (No. 01 is the oldest), and shown as plates with a wall label underneath.
+// - Search, sort and tags sit above as a quiet index; the tally says how many works are shown.
+// - Opening a work carries its plate into the work's page (cross-document view transition).
 // ================================================
 
 function getLocalizedField(project, field) {
@@ -13,6 +17,9 @@ function getLocalizedField(project, field) {
 // Loaded from content/projects-data.json at boot (built from content/projects/*.md).
 let allProjects = [];
 let allTags = [];
+let categories = [];
+let categoryLabels = {};
+const searchIndex = new Map();
 
 
 function getPrimaryProjectLink(project) {
@@ -27,21 +34,35 @@ function computeAllTags() {
     return [...counts.keys()].sort((a, b) => (counts.get(b) - counts.get(a)) || a.localeCompare(b));
 }
 
-// Tags are stored in English; Chinese labels come from each project's tags_zh,
-// then from the "tag.<name>" entries in projects-ui.json for older projects.
-let tagZh = {};
-
-function computeTagTranslations() {
-    tagZh = {};
-    allProjects.forEach(p => {
-        if (!Array.isArray(p.tags_zh)) return;
-        p.tags.forEach((tag, i) => { if (p.tags_zh[i] && !tagZh[tag]) tagZh[tag] = p.tags_zh[i]; });
-    });
+// A work has one home in the catalogue. Tags and free-text keywords cross those sections.
+function tagLabel(tag) {
+    return t('tag.' + tag, tag);
 }
 
-function tagLabel(tag) {
-    if (!window.i18n || window.i18n.getLang() !== 'zh') return tag;
-    return tagZh[tag] || window.i18n.t('tag.' + tag) || tag;
+function normalize(text) {
+    return String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function indexProject(project) {
+    const category = categoryLabels[project.category];
+    const fields = [project.slug, project.title, project.title_zh, project.oneLiner, project.oneLiner_zh,
+        project.medium, project.medium_zh, project.outcome, project.outcome_zh,
+        category?.en, category?.zh, project.role, project.role_zh,
+        project.links.repo && 'GitHub source code 源码',
+        /^https:\/\//.test(project.links.demo) && 'Live demo 在线体验 试玩',
+        project.time, project.date, ...project.tags, ...(project.tags_zh || []), ...(project.keywords || [])];
+    // Keep field boundaries so that adjoining words from different fields don't form a match.
+    const text = fields.filter(Boolean).map(normalize).join(' | ');
+    return { text, compact: text.replace(/[.\s'’_-]+/g, '') };
+}
+
+function matchesTerm(entry, term) {
+    // Short abbreviations like AI should not match Trail or Rain.
+    if (/^[a-z]{1,2}$/.test(term)) {
+        return new RegExp('(^|[^a-z])' + term + '([^a-z]|$)').test(entry.text);
+    }
+    const compact = term.replace(/[.'’_-]+/g, '');
+    return entry.text.includes(term) || (compact.length > 0 && entry.compact.includes(compact));
 }
 
 function escapeAttr(value) {
@@ -51,6 +72,7 @@ function escapeAttr(value) {
 // State
 let currentFilters = {
     search: '',
+    category: '',
     tags: [],
     sort: 'latest'
 };
@@ -105,7 +127,7 @@ function getProjectTechnicalScore(project) {
         'Industry Analysis',
         'Research',
         'Automation',
-        'Claude Code Skill'
+        'Claude Code Skill', 'Three.js', 'WebGL', 'Canvas 2D', 'Physics', 'Sound Design'
     ]);
     const tagScore = project.tags.reduce((score, tag) => score + (technicalTags.has(tag) ? 1 : 0), 0);
     const text = `${project.oneLiner || ''} ${project.outcome || ''}`;
@@ -124,11 +146,9 @@ function sortProjects(projects, sortBy) {
         }
 
         switch (sortBy) {
-            case 'latest': {
-                const dateDiff = getProjectDateScore(b) - getProjectDateScore(a);
-                if (dateDiff !== 0) return dateDiff;
-                return getProjectImpactScore(b) - getProjectImpactScore(a);
-            }
+            case 'latest':
+                // Use the same tie-breaker as the numbers for works made on the same day.
+                return catalogueNumbers.get(b.slug) - catalogueNumbers.get(a.slug);
             case 'impact': {
                 const impactDiff = getProjectImpactScore(b) - getProjectImpactScore(a);
                 if (impactDiff !== 0) return impactDiff;
@@ -154,7 +174,9 @@ async function loadProjectsData() {
         var data = await response.json();
         allProjects = Array.isArray(data.projects) ? data.projects : [];
         allTags = computeAllTags();
-        computeTagTranslations();
+        categoryLabels = data.categories || {};
+        categories = Object.keys(categoryLabels);
+        allProjects.forEach(p => searchIndex.set(p.slug, indexProject(p)));
     } catch (err) {
         console.error('Failed to load projects-data.json:', err);
         allProjects = [];
@@ -162,218 +184,377 @@ async function loadProjectsData() {
     }
 }
 
-// Initialize page
-async function initProjectsPage() {
-    await loadProjectsData();
-    renderTagFilters();
-    setupEventListeners();
-    updateProjects();
-}
-
 // Render tag filters: the most-used tags stay visible, the rest fold behind "More tags".
-const VISIBLE_TAGS = 10;
+const smallIndex = window.matchMedia('(max-width: 760px)');
 let showAllTags = false;
 
-function renderTagFilters() {
-    const tagFiltersContainer = document.getElementById('tagFilters');
-    if (!tagFiltersContainer) return;
-
-    const t = key => (window.i18n && window.i18n.t(key)) || '';
-    const button = tag => `<button class="tag-filter${currentFilters.tags.includes(tag) ? ' active' : ''}" type="button" data-tag="${escapeAttr(tag)}" aria-pressed="${currentFilters.tags.includes(tag)}">${tagLabel(tag)}</button>`;
-    // Keep any active tag visible even when the list is folded.
-    const visible = allTags.filter((tag, i) => showAllTags || i < VISIBLE_TAGS || currentFilters.tags.includes(tag));
-    const hiddenCount = allTags.length - visible.length;
-    const toggle = allTags.length > VISIBLE_TAGS
-        ? `<button class="tag-more" type="button" aria-expanded="${showAllTags}">${showAllTags ? (t('projects.fewerTags') || 'Fewer tags') : (t('projects.moreTags') || 'More tags') + ' +' + hiddenCount}</button>`
-        : '';
-
-    tagFiltersContainer.innerHTML = visible.map(button).join('') + toggle;
+function t(key, fallback) {
+    return (window.i18n && window.i18n.t(key)) || fallback || '';
 }
 
-// Render projects
+function isZh() {
+    return !!(window.i18n && window.i18n.getLang() === 'zh');
+}
+
+function renderFilters(matches, results) {
+    const categoryContainer = document.getElementById('categoryFilters');
+    const tagContainer = document.getElementById('tagFilters');
+    const count = n => '<span class="tag-count" aria-hidden="true">' + n + '</span>';
+    const button = (key, value, label, n, active) =>
+        `<button class="tag-filter${active ? ' active' : ''}" type="button" data-${key}="${escapeAttr(value)}" aria-pressed="${active}">${escapeAttr(label)}${count(n)}</button>`;
+
+    categoryContainer.innerHTML = ['', ...categories].map(category => {
+        const label = category ? t('category.' + category, category) : t('projects.all', 'All');
+        const n = category ? matches.filter(p => p.category === category).length : matches.length;
+        return button('category', category, label, n, category === currentFilters.category);
+    }).join('');
+
+    // Only offer tags that can narrow these results. Selected tags always remain removable.
+    const counts = new Map();
+    results.forEach(p => p.tags.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
+    const selected = tag => currentFilters.tags.includes(tag);
+    const tags = allTags.filter(tag => counts.has(tag) || selected(tag));
+    const limit = smallIndex.matches ? 2 : 6;
+    const visible = tags.filter((tag, i) => showAllTags || i < limit || selected(tag));
+    const extra = tags.length - visible.length;
+    const toggle = extra || (showAllTags && tags.length > limit)
+        ? `<button class="tag-more" type="button" aria-expanded="${showAllTags}">${showAllTags ? t('projects.fewerTags', 'Fewer tags') : t('projects.moreTags', 'More tags') + ' +' + extra}</button>`
+        : '';
+    tagContainer.parentElement.hidden = !tags.length;
+    tagContainer.innerHTML = visible.map(tag => button('tag', tag, tagLabel(tag), counts.get(tag) || 0, selected(tag))).join('') + toggle;
+    document.getElementById('clearFilters').hidden = !currentFilters.search && !currentFilters.category && !currentFilters.tags.length;
+}
+
+// ---- Catalogue numbers and periods ----
+
+// No. 01 is the oldest work; numbers never change with sorting or filtering.
+let catalogueNumbers = new Map();
+
+function computeCatalogueNumbers() {
+    const chronological = [...allProjects].sort((a, b) =>
+        (getProjectDateScore(a) - getProjectDateScore(b)) || String(a.slug).localeCompare(String(b.slug)));
+    catalogueNumbers = new Map(chronological.map((p, i) => [p.slug, i + 1]));
+}
+
+function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+}
+
+// The month a work belongs to. Work from before 2026 is gathered by year.
+function getPeriod(project) {
+    let year = 0;
+    let month = 0;
+    const exact = String(project.date || '').match(/^(20\d{2})-(\d{1,2})-/);
+    if (exact) {
+        year = Number(exact[1]);
+        month = Number(exact[2]);
+    } else {
+        Array.from(String(project.time || '').matchAll(/(20\d{2})(?:[.\-/](\d{1,2}))?/g)).forEach(([, y, m]) => {
+            const score = Number(y) * 100 + (m ? Number(m) : 0);
+            if (score > year * 100 + month) {
+                year = Number(y);
+                month = m ? Number(m) : 0;
+            }
+        });
+    }
+    if (year && year < 2026) month = 0;
+    return { year, month, key: year ? year + '-' + pad2(month) : 'undated' };
+}
+
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+function periodLabel(period) {
+    if (!period.year) return { mark: '—', name: t('projects.undated', 'Undated') };
+    if (!period.month) return { mark: String(period.year), name: '' };
+    return {
+        mark: ROMAN[period.month - 1],
+        name: isZh() ? `${period.year} 年 ${period.month} 月` : `${MONTHS_EN[period.month - 1]} ${period.year}`
+    };
+}
+
+function worksLabel(n) {
+    return (n === 1 ? t('projects.work', '1 work') : t('projects.works', '{n} works')).replace('{n}', n);
+}
+
+function shortDate(project) {
+    const p = getPeriod(project);
+    if (!p.year) return '';
+    if (p.month) return `${p.year}.${pad2(p.month)}`;
+    return String(project.time || p.year).replace(/"/g, '');
+}
+
+// The line under a title: the museum-label medium if the work has one, else its first tags.
+function mediumLine(project) {
+    const medium = getLocalizedField(project, 'medium');
+    if (medium) return medium;
+    return project.tags.slice(0, 3).map(tagLabel).join(isZh() ? '、' : ', ');
+}
+
+function renderKicker(shown) {
+    const kicker = document.getElementById('catalogueKicker');
+    if (kicker) {
+        let meta = kicker.querySelector('.catalogue-kicker-meta');
+        if (!meta) {
+            meta = document.createElement('span');
+            meta.className = 'catalogue-kicker-meta';
+            kicker.appendChild(meta);
+        }
+        const years = allProjects.map(p => getPeriod(p).year).filter(Boolean);
+        const span = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '';
+        meta.textContent = ` · ${worksLabel(allProjects.length)}${span ? ' · ' + span : ''}`;
+    }
+    const tally = document.getElementById('catalogueTally');
+    if (tally) {
+        const filtered = shown !== allProjects.length;
+        tally.textContent = filtered
+            ? t('projects.showing', '{n} of {total}').replace('{n}', shown).replace('{total}', allProjects.length)
+            : worksLabel(allProjects.length);
+        tally.classList.toggle('is-filtered', filtered);
+    }
+}
+
+// ---- Rendering ----
+
+function entryMarkup(project) {
+    const projectLink = getPrimaryProjectLink(project);
+    // Internal work with nothing public to open is shown as a plain entry, not a dead link.
+    const isStatic = projectLink === '#';
+    const isExternal = /^https?:\/\//.test(projectLink) || /\.pdf($|[?#])/i.test(projectLink);
+    const tag = isStatic ? 'article' : 'a';
+    const linkAttrs = isStatic ? '' : `href="${escapeAttr(projectLink)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}`;
+    const title = getLocalizedField(project, 'title');
+    const number = catalogueNumbers.get(project.slug) || 0;
+    const cover = project.coverImage
+        ? `<span class="cat-plate" data-cover="${escapeAttr(project.coverImage)}"><span class="cat-media"></span><span class="cat-light" aria-hidden="true"></span></span>`
+        : `<span class="cat-plate is-text" aria-hidden="true"><span class="cat-plate-kind">${escapeAttr(tagLabel(project.tags[0] || ''))}</span><span class="cat-plate-title">${title}</span></span>`;
+    const arrow = isStatic ? '' : `<span class="cat-arrow" aria-hidden="true">${isExternal ? '↗' : '→'}</span>`;
+
+    return `
+        <${tag} ${linkAttrs} class="cat-entry${isStatic ? ' is-static' : ''}${project.coverImage ? '' : ' no-cover'}">
+            ${cover}
+            <span class="cat-caption">
+                <span class="cat-meta"><span class="cat-no">No.&nbsp;${pad2(number)}</span><span class="cat-date">${shortDate(project)}</span></span>
+                <h3 class="cat-title">${title}${arrow}</h3>
+                <span class="cat-medium">${mediumLine(project)}</span>
+                <span class="cat-line">${getLocalizedField(project, 'oneLiner')}</span>
+            </span>
+        </${tag}>`;
+}
+
 function renderProjects(projects) {
-    const grid = document.getElementById('allProjectsGrid');
+    const list = document.getElementById('allProjectsGrid');
     const noResults = document.getElementById('noResults');
-    
-    if (!grid) return;
-    
+    if (!list) return;
+
+    renderKicker(projects.length);
+
     if (projects.length === 0) {
-        grid.style.display = 'none';
+        list.innerHTML = '';
+        list.style.display = 'none';
         if (noResults) noResults.style.display = 'block';
         return;
     }
-    
-    grid.style.display = 'grid';
+    list.style.display = '';
     if (noResults) noResults.style.display = 'none';
 
-    grid.innerHTML = projects.map(project => {
-        const projectLink = getPrimaryProjectLink(project);
-        // Internal work with nothing public to open is shown as a plain card, not a dead link.
-        const isStatic = projectLink === '#';
-        const isExternal = /^https?:\/\//.test(projectLink) || /\.pdf($|[?#])/i.test(projectLink);
-        const externalAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
-        const hasCoverImage = Boolean(project.coverImage);
-        // Covers load when the card nears the viewport (see observeCovers).
-        const coverAttr = hasCoverImage ? `data-cover="${escapeAttr(project.coverImage)}"` : '';
-        const tagsMarkup = project.tags.map(tag => `<span class="tag-pill">${tagLabel(tag)}</span>`).join('');
-        const viewText = window.i18n && window.i18n.getLang() === 'zh' ? '\u67e5\u770b \u2192' : 'View \u2192';
-        const contentMarkup = `
-            <div class="project-card-content">
-                <h3 class="project-title">${getLocalizedField(project, 'title')}</h3>
-                <p class="project-oneliner">${getLocalizedField(project, 'oneLiner')}</p>
-                <div class="project-tags">
-                    ${tagsMarkup}
-                </div>
-                <p class="project-outcome">${getLocalizedField(project, 'outcome')}</p>
-                ${isStatic ? '' : `<span class="project-view">${viewText}</span>`}
-            </div>
-        `;
-        const tag = isStatic ? 'article' : 'a';
-        const linkAttrs = isStatic ? '' : `href="${projectLink}" ${externalAttrs}`;
-        const classes = `project-card ${project.featured ? 'featured' : ''} ${hasCoverImage ? 'has-cover' : ''} ${isStatic ? 'is-static' : ''} reveal`;
+    // Latest reads as a calendar of months; the other orders are one continuous run.
+    let groups;
+    if (currentFilters.sort === 'latest') {
+        groups = [];
+        projects.forEach(project => {
+            const period = getPeriod(project);
+            const last = groups[groups.length - 1];
+            if (last && last.key === period.key) last.items.push(project);
+            else groups.push({ key: period.key, period, items: [project] });
+        });
+    } else {
+        groups = [{ key: 'all', period: null, items: projects }];
+    }
 
-        if (hasCoverImage) {
+    list.classList.toggle('is-flat', currentFilters.sort !== 'latest');
+    list.innerHTML = groups.map(group => {
+        const head = group.period ? (() => {
+            const label = periodLabel(group.period);
             return `
-        <${tag} ${linkAttrs} class="${classes}" ${coverAttr}>
-            <span class="project-card-hero" aria-hidden="true">
-                <span class="project-card-media"></span>
-                <span class="project-card-overlay"></span>
-            </span>
-            <div class="project-card-body">
-                ${contentMarkup}
-            </div>
-        </${tag}>
-    `;
-        }
-
+            <header class="cat-period">
+                <span class="cat-period-mark" lang="en">${label.mark}</span>
+                ${label.name ? `<span class="cat-period-name">${label.name}</span>` : ''}
+                <span class="cat-period-count">${worksLabel(group.items.length)}</span>
+            </header>`;
+        })() : '';
         return `
-        <${tag} ${linkAttrs} class="${classes}">
-            ${contentMarkup}
-        </${tag}>
-    `;
+        <section class="cat-group">
+            ${head}
+            <div class="cat-grid">${group.items.map(entryMarkup).join('')}</div>
+        </section>`;
     }).join('');
 
-    observeCovers(grid);
-
-    if (window.portfolioUtils && typeof window.portfolioUtils.setupProjectCardMicroInteractions === 'function') {
-        window.portfolioUtils.setupProjectCardMicroInteractions(grid);
-    }
-    
-    // Trigger reveal animation
-    setTimeout(() => {
-        grid.querySelectorAll('.reveal').forEach((el, idx) => {
-            setTimeout(() => el.classList.add('active'), idx * 50);
-        });
-    }, 100);
+    observeEntries(list);
 }
 
-// Load each cover once its card is within ~400px of the viewport, then fade it in.
-let coverObserver = null;
+// Covers load when an entry nears the viewport; entries rise into place as they arrive.
+let entryObserver = null;
+let preload = null;
 
-function showCover(card) {
-    const src = card.getAttribute('data-cover');
+function showCover(plate) {
+    const src = plate.getAttribute('data-cover');
     if (!src) return;
-    card.removeAttribute('data-cover');
+    plate.removeAttribute('data-cover');
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
-        card.style.setProperty('--project-cover-image', `url('${src.replace(/'/g, '%27')}')`);
-        card.classList.add('cover-ready');
+        const media = plate.querySelector('.cat-media');
+        if (media) media.style.backgroundImage = `url('${src.replace(/'/g, '%27')}')`;
+        plate.classList.add('cover-ready');
     };
     img.src = src;
 }
 
-function observeCovers(scope) {
-    const cards = scope.querySelectorAll('[data-cover]');
+function observeEntries(scope) {
+    const entries = Array.from(scope.querySelectorAll('.cat-entry'));
     if (!('IntersectionObserver' in window)) {
-        cards.forEach(showCover);
+        entries.forEach(entry => {
+            entry.classList.add('is-in');
+            const plate = entry.querySelector('[data-cover]');
+            if (plate) showCover(plate);
+        });
         return;
     }
-    if (!coverObserver) {
-        coverObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                coverObserver.unobserve(entry.target);
-                showCover(entry.target);
-            });
-        }, { rootMargin: '400px 0px' });
-    }
-    cards.forEach(card => coverObserver.observe(card));
+    if (entryObserver) entryObserver.disconnect();
+    let batch = 0;
+    let batchTimer = 0;
+    entryObserver = new IntersectionObserver(list => {
+        list.forEach(item => {
+            const entry = item.target;
+            if (!item.isIntersecting) return;
+            entryObserver.unobserve(entry);
+            // Entries that arrive together rise one after another, 60 ms apart.
+            entry.style.transitionDelay = `${Math.min(batch, 6) * 60}ms`;
+            batch += 1;
+            requestAnimationFrame(() => entry.classList.add('is-in'));
+        });
+        clearTimeout(batchTimer);
+        batchTimer = setTimeout(() => { batch = 0; }, 120);
+    }, { rootMargin: '0px 0px -6% 0px' });
+    // A second, wider observer starts loading covers before entries come into view.
+    if (preload) preload.disconnect();
+    preload = new IntersectionObserver(list => {
+        list.forEach(item => {
+            if (!item.isIntersecting) return;
+            preload.unobserve(item.target);
+            const plate = item.target.querySelector('[data-cover]');
+            if (plate) showCover(plate);
+        });
+    }, { rootMargin: '600px 0px' });
+    entries.forEach(entry => {
+        entryObserver.observe(entry);
+        preload.observe(entry);
+    });
 }
 
-// Filter and sort projects
-function updateProjects() {
-    let filtered = [...allProjects];
-    
-    // Apply search filter
-    if (currentFilters.search) {
-        const search = currentFilters.search.toLowerCase();
-        filtered = filtered.filter(p =>
-            (p.title || '').toLowerCase().includes(search) ||
-            (p.title_zh || '').includes(search) ||
-            (p.oneLiner || '').toLowerCase().includes(search) ||
-            (p.oneLiner_zh || '').includes(search) ||
-            p.tags.some(t => t.toLowerCase().includes(search) || tagLabel(t).includes(search))
-        );
-    }
-    
-    // Apply tag filters
-    if (currentFilters.tags.length > 0) {
-        filtered = filtered.filter(p => 
-            currentFilters.tags.some(tag => p.tags.includes(tag))
-        );
-    }
-    
-    // Apply sorting
-    filtered = sortProjects(filtered, currentFilters.sort);
-    
-    renderProjects(filtered);
+// Keep a filtered catalogue addressable, including after opening a story and going back.
+function readFilters() {
+    const params = new URLSearchParams(location.search);
+    currentFilters.search = (params.get('q') || '').trim();
+    currentFilters.category = categories.includes(params.get('category')) ? params.get('category') : '';
+    currentFilters.tags = allTags.filter(tag => params.getAll('tag').includes(tag));
+    currentFilters.sort = ['impact', 'technical'].includes(params.get('sort')) ? params.get('sort') : 'latest';
+    document.getElementById('searchInput').value = currentFilters.search;
+    document.querySelectorAll('#sortButtons [data-sort]').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.sort === currentFilters.sort)));
 }
 
-// Setup event listeners
+function writeFilters() {
+    const url = new URL(location.href);
+    const params = url.searchParams;
+    for (const key of ['q', 'category', 'tag', 'sort']) params.delete(key);
+    if (currentFilters.search) params.set('q', currentFilters.search);
+    if (currentFilters.category) params.set('category', currentFilters.category);
+    currentFilters.tags.forEach(tag => params.append('tag', tag));
+    if (currentFilters.sort !== 'latest') params.set('sort', currentFilters.sort);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+}
+
+function updateProjects(filtersOnly = false) {
+    const terms = normalize(currentFilters.search).split(/[\s,，、]+/).filter(Boolean);
+    const matches = allProjects.filter(p =>
+        terms.every(term => matchesTerm(searchIndex.get(p.slug), term)) &&
+        currentFilters.tags.every(tag => p.tags.includes(tag)));
+    const results = matches.filter(p => !currentFilters.category || p.category === currentFilters.category);
+    renderFilters(matches, results);
+    if (!filtersOnly) renderProjects(sortProjects(results, currentFilters.sort));
+}
+
 function setupEventListeners() {
-    // Search input
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-        searchInput.addEventListener('input', window.portfolioUtils.debounce((e) => {
-            currentFilters.search = e.target.value;
-            updateProjects();
-        }, 300));
-    }
-    
-    // Tag filters
-    const tagFilters = document.getElementById('tagFilters');
-    if (tagFilters) {
-        tagFilters.addEventListener('click', (e) => {
-            if (e.target.closest('.tag-more')) {
-                showAllTags = !showAllTags;
-                renderTagFilters();
-                return;
-            }
-            const button = e.target.closest('.tag-filter');
-            if (!button) return;
-            const tag = button.dataset.tag;
-            if (currentFilters.tags.includes(tag)) {
-                currentFilters.tags = currentFilters.tags.filter(t => t !== tag);
-            } else {
-                currentFilters.tags.push(tag);
-            }
-            renderTagFilters();
-            updateProjects();
+    const input = document.getElementById('searchInput');
+    smallIndex.addEventListener('change', () => updateProjects(true));
+    const update = () => {
+        currentFilters.search = input.value.trim();
+        writeFilters();
+        updateProjects();
+    };
+    input.addEventListener('input', e => { if (!e.isComposing) update(); });
+    input.addEventListener('compositionend', update);
+
+    const index = document.querySelector('.catalogue-index');
+    index.addEventListener('click', e => {
+        const button = e.target.closest('button');
+        if (!button) return;
+        const { tag, category, sort } = button.dataset;
+        if (button.id === 'clearFilters') {
+            input.value = '';
+            currentFilters.category = '';
+            currentFilters.tags = [];
+            showAllTags = false;
+            input.focus();
+        } else if (category !== undefined) {
+            currentFilters.category = category;
+        } else if (tag) {
+            currentFilters.tags = currentFilters.tags.includes(tag)
+                ? currentFilters.tags.filter(x => x !== tag)
+                : currentFilters.tags.concat(tag);
+        } else if (button.matches('.tag-more')) {
+            showAllTags = !showAllTags;
+        } else if (sort) {
+            currentFilters.sort = sort;
+            index.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        } else return;
+        if (button.matches('.tag-more')) updateProjects(true);
+        else update();
+        // Filter buttons are recreated with their counts. Keep keyboard focus in place.
+        if (!button.isConnected) {
+            const next = [...index.querySelectorAll('.tag-filter, .tag-more')].find(b =>
+                b.dataset.tag === tag && b.dataset.category === category);
+            (next || index.querySelector('.tag-more') || input).focus({ preventScroll: true });
+        }
+    });
+
+    // Opening a work: its plate carries over into the work's page where the browser can.
+    const list = document.getElementById('allProjectsGrid');
+    const crossDocTransitions = 'onpagereveal' in window && !!(window.CSS && CSS.supports && CSS.supports('view-transition-name', 'none'));
+    if (list && crossDocTransitions) {
+        list.addEventListener('click', (e) => {
+            const entry = e.target.closest('a.cat-entry');
+            if (!entry || entry.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            list.querySelectorAll('.cat-media').forEach(media => { media.style.viewTransitionName = ''; });
+            const media = entry.querySelector('.cat-media');
+            if (media) media.style.viewTransitionName = 'lot-cover';
         });
-    }
-    
-    // Sort select
-    const sortSelect = document.getElementById('sortSelect');
-    if (sortSelect) {
-        sortSelect.addEventListener('change', (e) => {
-            currentFilters.sort = e.target.value;
-            updateProjects();
+        window.addEventListener('pageshow', () => {
+            list.querySelectorAll('.cat-media').forEach(media => { media.style.viewTransitionName = ''; });
         });
     }
 }
 
-// Initialize when DOM is ready
+async function initProjectsPage() {
+    await loadProjectsData();
+    computeCatalogueNumbers();
+    readFilters();
+    setupEventListeners();
+    updateProjects();
+}
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initProjectsPage);
 } else {
@@ -384,7 +565,6 @@ if (document.readyState === 'loading') {
 // Only re-render once the data is in, so the loader never flashes "no results".
 function rerenderLocalized() {
     if (!allProjects.length) return;
-    renderTagFilters();
     updateProjects();
 }
 window.addEventListener('langChanged', rerenderLocalized);

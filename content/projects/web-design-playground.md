@@ -1,6 +1,8 @@
 ---
 type: project
 slug: web-design-playground
+category: research
+keywords: [网页设计, 审美, 界面, 拆解, 灵感, UI, web design, references]
 title: Web Design Playground
 title_zh: Web Design Playground
 oneLiner: "50+ UI case studies — exploring how visual language shapes product experience"

@@ -1,7 +1,44 @@
 {
+  "categories": {
+    "worlds": {
+      "en": "Small worlds",
+      "zh": "小世界"
+    },
+    "games": {
+      "en": "Games & stories",
+      "zh": "游戏与故事"
+    },
+    "objects": {
+      "en": "Interactive objects",
+      "zh": "互动器物"
+    },
+    "studio": {
+      "en": "Creative tools",
+      "zh": "创作工具"
+    },
+    "tools": {
+      "en": "AI & productivity",
+      "zh": "AI 与效率"
+    },
+    "research": {
+      "en": "Design & research",
+      "zh": "设计与研究"
+    }
+  },
   "projects": [
     {
       "slug": "1001-moons",
+      "category": "games",
+      "keywords": [
+        "中秋节",
+        "动画",
+        "月球",
+        "短片",
+        "mid-autumn",
+        "animation",
+        "film",
+        "moonlight"
+      ],
       "title": "1001 States of the Moon",
       "oneLiner": "A Mid-Autumn short made by Claude Opus 5.5, in which a full stop tries fifteen ways to become the moon",
       "featured": false,
@@ -15,7 +52,14 @@
       "tags": [
         "Creative Coding",
         "Narrative Design",
-        "Generative Art"
+        "Generative Art",
+        "Canvas 2D"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "叙事设计",
+        "生成艺术",
+        "Canvas 2D"
       ],
       "links": {
         "demo": "https://1001moons.vercel.app",
@@ -28,15 +72,123 @@
       "role_zh": "设计与开发",
       "outcome_zh": "16 幕，一个 HTML 文件 · Canvas 2D，24 fps 运动叠 12 fps 手绘抖动 · 原创圆舞曲，乐器跟着故事换",
       "medium_zh": "Canvas 2D、24 fps、一首原创圆舞曲",
-      "tags_zh": [
-        "创意编程",
-        "叙事设计",
-        "生成艺术"
-      ],
       "demoLabel_zh": "看今晚的月亮"
     },
     {
+      "slug": "a-little-rain",
+      "category": "objects",
+      "keywords": [
+        "雨伞模拟器",
+        "小黄伞",
+        "绘本",
+        "天气",
+        "下雨",
+        "Web Audio",
+        "weather",
+        "storybook"
+      ],
+      "title": "A Little Rain",
+      "oneLiner": "Open a small yellow umbrella and listen to the rain land on it",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/a-little-rain-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-07",
+      "exhibit": true,
+      "medium": "Canvas 2D, eight ribs, synthesized rain",
+      "outcome": "An umbrella of 8 ribs that opens in 3D · rain in three depths, bent by the wind · 3 kinds of weather · every sound synthesized live and panned with the umbrella",
+      "tags": [
+        "Creative Coding",
+        "Interaction Design",
+        "Emotional Design",
+        "Generative Art",
+        "Sound Design",
+        "Canvas 2D"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "交互设计",
+        "情感化设计",
+        "生成艺术",
+        "声音设计",
+        "Canvas 2D"
+      ],
+      "links": {
+        "demo": "https://a-little-rain.vercel.app",
+        "caseStudy": "case-studies/a-little-rain/index.html"
+      },
+      "title_zh": "一点雨｜A Little Rain",
+      "oneLiner_zh": "撑开一把小黄伞，听雨落在头顶",
+      "coverAlt_zh": "带颗粒的水粉纸面上，一把小黄伞悬在蓝灰色的雨里",
+      "role_zh": "设计与开发",
+      "outcome_zh": "八根伞骨按空间结构撑开 · 远、中、近三层雨，风会吹斜 · 三种天气 · 声音全部实时合成，跟着伞左右移动",
+      "medium_zh": "Canvas 2D、八根伞骨、合成的雨声",
+      "demoLabel_zh": "走进雨里"
+    },
+    {
+      "slug": "acrylic-shaker",
+      "category": "studio",
+      "keywords": [
+        "挂件",
+        "亚克力",
+        "摇一摇",
+        "摇摇乐",
+        "照片",
+        "手作",
+        "相框",
+        "碰撞",
+        "重力",
+        "手势",
+        "craft",
+        "charm",
+        "photo",
+        "keychain",
+        "gravity",
+        "shake"
+      ],
+      "title": "Shake Shake",
+      "oneLiner": "Put a photo in a clear charm and give it a good shake.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/acrylic-shaker-cover.webp",
+      "role": "Interaction Design & Physics",
+      "time": "2026.12",
+      "date": "2026-12-17",
+      "medium": "Canvas 2D, acrylic, loose charms",
+      "outcome": "Five shells · Photo cutouts · Drag, flick or shake to move the pieces",
+      "tags": [
+        "Canvas 2D",
+        "Interaction Design",
+        "Physics",
+        "Photography"
+      ],
+      "tags_zh": [
+        "Canvas 2D",
+        "交互设计",
+        "物理模拟",
+        "摄影"
+      ],
+      "links": {
+        "demo": "https://acrylic-shaker.vercel.app/",
+        "caseStudy": "case-studies/acrylic-shaker/index.html"
+      },
+      "title_zh": "亚克力摇摇乐｜Shake Shake",
+      "oneLiner_zh": "把照片和小花装进透明挂件里，拿起手机摇一摇",
+      "coverAlt_zh": "透明的心形挂件里，粉色小饰物围着一张圆圆的猫咪照片",
+      "role_zh": "交互设计与物理模拟",
+      "outcome_zh": "五种外壳 · 照片裁切 · 拖动、甩动和摇手机",
+      "medium_zh": "Canvas 2D、亚克力、一把小挂件",
+      "demoLabel_zh": "做一枚挂件"
+    },
+    {
       "slug": "ai-agent-industry-report",
+      "category": "research",
+      "keywords": [
+        "人工智能",
+        "智能体",
+        "行业报告",
+        "market research",
+        "landscape"
+      ],
       "title": "AI Agent Industry Report",
       "oneLiner": "2025–2026 AI Agent industry landscape: players, use cases, and where it's heading",
       "featured": false,
@@ -49,6 +201,11 @@
         "AI/ML",
         "Industry Analysis"
       ],
+      "tags_zh": [
+        "研究",
+        "AI/ML",
+        "行业分析"
+      ],
       "links": {
         "demo": "assets/reports/AI_Agent_Industry_Report_2025_2026.pdf"
       },
@@ -59,6 +216,17 @@
     },
     {
       "slug": "ai-daily-digest",
+      "category": "tools",
+      "keywords": [
+        "新闻",
+        "自动简报",
+        "邮件",
+        "订阅",
+        "播客",
+        "newsletter",
+        "podcast",
+        "email"
+      ],
       "title": "AI Daily Digest",
       "oneLiner": "Bilingual AI news email tracking 25 builders and 5 podcasts, delivered daily to your inbox",
       "featured": false,
@@ -70,6 +238,10 @@
         "AI/ML",
         "Automation"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "自动化"
+      ],
       "links": {
         "repo": "https://github.com/carpediemzzsssww-cpu/news_follow_builders"
       },
@@ -80,6 +252,15 @@
     },
     {
       "slug": "ai-prd-copilot",
+      "category": "tools",
+      "keywords": [
+        "产品需求文档",
+        "产品经理",
+        "写作",
+        "requirements",
+        "writing",
+        "copilot"
+      ],
       "title": "AI PRD Copilot",
       "oneLiner": "An AI Copilot that helps product managers think, not just write",
       "featured": true,
@@ -92,6 +273,11 @@
         "Product Design",
         "Prototyping"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "产品设计",
+        "原型设计"
+      ],
       "links": {
         "demo": "https://prd-copilot-av8y8qmsthw7i3cay3efeq.streamlit.app"
       },
@@ -102,6 +288,16 @@
     },
     {
       "slug": "ancient-char-lookup",
+      "category": "tools",
+      "keywords": [
+        "古汉语",
+        "文字学",
+        "甲骨文",
+        "汉字",
+        "字形",
+        "etymology",
+        "oracle bone"
+      ],
       "title": "Ancient Char Lookup",
       "oneLiner": "CLI + Web tool for ancient Chinese script lookup — printable Oracle/Bronze/Seal comparison tables",
       "featured": false,
@@ -115,6 +311,11 @@
         "Prototyping",
         "Product Thinking"
       ],
+      "tags_zh": [
+        "自动化",
+        "原型设计",
+        "产品思维"
+      ],
       "links": {
         "demo": "https://ancient-char-lookup.vercel.app",
         "repo": "https://github.com/carpediemzzsssww-cpu/ancient-char-lookup"
@@ -125,7 +326,222 @@
       "outcome_zh": "本地 CLI 1.7 秒命中 1,233 字 99.6%。Web 开发途中撞上 ccamc.org 反爬 → 先紧急降级为「字源链接表」上线。24 小时后回测发现反爬是窗口性惩罚而非永久封禁，遂重建：叠加 5 层韧性（30 天缓存 · 简↔繁回退 · 静默失败检测 · 同字 singleflight · 自动降级）+「视觉古籍 · 文字现代」反向 UI。"
     },
     {
+      "slug": "another-hotel",
+      "category": "games",
+      "keywords": [
+        "梦境",
+        "探索",
+        "明信片",
+        "走廊",
+        "first-person",
+        "exploration",
+        "dream",
+        "postcards"
+      ],
+      "title": "Another Hotel",
+      "oneLiner": "A first-person dream hotel. Check in, then follow corridors, lifts and reflections into rooms that should not exist",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/another-hotel-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-20",
+      "exhibit": true,
+      "medium": "Three.js, twelve rooms, five dream stamps",
+      "outcome": "12 spaces to walk through · 5 dream stamps · swim, dive, draw the curtains, post your own photos as postcards · your stay is saved in the browser",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Narrative Design",
+        "Spatial UI",
+        "Game Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "叙事设计",
+        "空间界面",
+        "游戏设计"
+      ],
+      "links": {
+        "demo": "https://another-hotel.vercel.app",
+        "caseStudy": "case-studies/another-hotel/index.html"
+      },
+      "title_zh": "Another Hotel｜另一间酒店",
+      "oneLiner_zh": "第一人称的梦境酒店。办好入住，沿走廊、电梯和倒影，走进本不该存在的房间",
+      "coverAlt_zh": "露天的赤陶色中庭，一扇墨绿色的门悬在高墙上，右边的石灰岩拱门外是海",
+      "role_zh": "设计与开发",
+      "outcome_zh": "12 个可以走进去的空间 · 5 枚梦境印章 · 能游泳、潜水、拉帘，把自己拍的画面印成明信片寄出 · 入住进度存在浏览器里",
+      "medium_zh": "Three.js、十二个空间、五枚梦境印章",
+      "demoLabel_zh": "办理入住"
+    },
+    {
+      "slug": "archive-turntable",
+      "category": "objects",
+      "keywords": [
+        "音乐",
+        "黑胶",
+        "唱片机",
+        "唱机",
+        "留声机",
+        "海报",
+        "歌词",
+        "画胶",
+        "Web Audio",
+        "vinyl",
+        "music",
+        "record player",
+        "poster",
+        "lyrics"
+      ],
+      "title": "ARCHIVE TT-26",
+      "oneLiner": "Drop the needle. A glint travels round the record and the first notes float up.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/archive-turntable-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-14",
+      "medium": "Three.js, walnut, a loop of sound",
+      "outcome": "An exploded view of the mechanism · Custom picture discs · PNG posters",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Sound Design",
+        "Interaction Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "声音设计",
+        "交互设计"
+      ],
+      "links": {
+        "demo": "https://archive-turntable.vercel.app/",
+        "caseStudy": "case-studies/archive-turntable/index.html"
+      },
+      "title_zh": "黑胶唱机｜ARCHIVE TT-26",
+      "oneLiner_zh": "唱针落下，一圈光扫过唱片纹路，第一拍的音符飘了起来",
+      "coverAlt_zh": "深色木纹唱机掀开透明防尘盖，唱臂落在黑胶上",
+      "role_zh": "设计与开发",
+      "outcome_zh": "可逐层拆开的机身 · 自定义画胶唱片 · PNG 海报",
+      "medium_zh": "Three.js、胡桃木、一段循环的声音",
+      "demoLabel_zh": "放下唱针"
+    },
+    {
+      "slug": "beadie",
+      "category": "studio",
+      "keywords": [
+        "手作",
+        "珠子",
+        "饰品",
+        "手链",
+        "手串",
+        "串珠",
+        "首饰",
+        "材料清单",
+        "配色",
+        "照片",
+        "jewellery",
+        "jewelry",
+        "beads",
+        "bracelet",
+        "crafts",
+        "colour"
+      ],
+      "title": "Beadie",
+      "oneLiner": "Make a bracelet, then count out the beads you’d need to string it for real.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/beadie-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-08",
+      "medium": "Linen, coloured glass, letter beads",
+      "outcome": "12 starting designs · Fit calculated from wrist size · A materials list and printable image",
+      "tags": [
+        "3D Interaction",
+        "Product Design",
+        "Interaction Design",
+        "Local-first"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "产品设计",
+        "交互设计",
+        "本地优先"
+      ],
+      "links": {
+        "demo": "https://beadie.vercel.app/",
+        "caseStudy": "case-studies/beadie/index.html"
+      },
+      "title_zh": "串珠｜Beadie",
+      "oneLiner_zh": "串一条手链。真想戴在手上，还能看看每种珠子要买几颗",
+      "coverAlt_zh": "浅色亚麻布上是一圈粉蓝珠子，字母珠拼出 LUCKY",
+      "role_zh": "设计与开发",
+      "outcome_zh": "12 套起始搭配 · 按手围估算松紧 · 材料清单与高清成片",
+      "medium_zh": "亚麻布、彩色玻璃、字母珠",
+      "demoLabel_zh": "串一条手链"
+    },
+    {
+      "slug": "bellwood",
+      "category": "games",
+      "keywords": [
+        "贝尔伍德",
+        "柳树路58号",
+        "剧情",
+        "解谜",
+        "悬疑",
+        "小镇",
+        "多结局",
+        "自行车",
+        "收音机",
+        "录像带",
+        "first person",
+        "mystery",
+        "puzzle",
+        "branching",
+        "radio",
+        "1986"
+      ],
+      "title": "Bellwood · 58 Willow Road",
+      "oneLiner": "The lights spell your name. Upstairs, a girl asks if she can let go.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/bellwood-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-24",
+      "medium": "Three.js, a bicycle, a note on the back of a photo",
+      "outcome": "Five endings · Photographs you can line up with a room · English voices with Chinese subtitles",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Game Design",
+        "Narrative Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "游戏设计",
+        "叙事设计"
+      ],
+      "links": {
+        "caseStudy": "case-studies/bellwood/index.html"
+      },
+      "title_zh": "柳树路 58 号｜Bellwood",
+      "oneLiner_zh": "墙上的灯拼出了你的名字。楼上的女孩问，她可以松手了吗？",
+      "coverAlt_zh": "暮色中的贝尔伍德商业街，画面下方露出自行车的车把和车铃",
+      "role_zh": "设计与开发",
+      "outcome_zh": "五种结局 · 旧照片可以和眼前的房间重叠比对 · 英语配音、中文字幕",
+      "medium_zh": "Three.js、一辆自行车、一张背面有字的合照"
+    },
+    {
       "slug": "bestcem-ai-journey",
+      "category": "tools",
+      "keywords": [
+        "客户体验",
+        "旅程图",
+        "CEM",
+        "customer journey",
+        "mapping"
+      ],
       "title": "AI Customer Journey Generator",
       "oneLiner": "An AI feature that generates customer journey maps in 15 minutes instead of hours",
       "featured": false,
@@ -138,6 +554,11 @@
         "Product Design",
         "Prototyping"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "产品设计",
+        "原型设计"
+      ],
       "links": {},
       "title_zh": "AI 客户旅程生成器",
       "oneLiner_zh": "以前做几小时的客户旅程地图，现在 15 分钟",
@@ -146,6 +567,15 @@
     },
     {
       "slug": "bestcem-voc-pipeline",
+      "category": "tools",
+      "keywords": [
+        "用户反馈",
+        "数据清洗",
+        "客户之声",
+        "ETL",
+        "feedback",
+        "voice of customer"
+      ],
       "title": "VOC Data Pipeline",
       "oneLiner": "Automated data collection and cleaning across 9 platforms for enterprise customer insights",
       "featured": false,
@@ -158,6 +588,11 @@
         "Automation",
         "Research"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "自动化",
+        "研究"
+      ],
       "links": {},
       "title_zh": "VOC 数据管线",
       "oneLiner_zh": "9 个平台的用户声音，自动采集 + 清洗。让企业听到用户在说什么",
@@ -166,6 +601,16 @@
     },
     {
       "slug": "bionic-reading",
+      "category": "research",
+      "keywords": [
+        "电子书",
+        "阅读器",
+        "共读",
+        "可读性",
+        "ebook",
+        "readability",
+        "UX"
+      ],
       "title": "Bionic Reading - Interaction Concept",
       "oneLiner": "A 151-response survey uncovered e-book UX pain points, then reimagined the future of reading.",
       "featured": false,
@@ -178,6 +623,11 @@
         "Product Design",
         "Interaction Design"
       ],
+      "tags_zh": [
+        "用户研究",
+        "产品设计",
+        "交互设计"
+      ],
       "links": {
         "demo": "case-studies/bionic-reading/index.html"
       },
@@ -188,6 +638,16 @@
     },
     {
       "slug": "birthday-stays-open",
+      "category": "worlds",
+      "keywords": [
+        "礼物",
+        "生日",
+        "纪念",
+        "小屋",
+        "celebration",
+        "cottage",
+        "gift"
+      ],
       "title": "Birthday Stays Open",
       "oneLiner": "A cozy 3D birthday room made for a friend, where little discoveries lead to a wish",
       "featured": false,
@@ -205,6 +665,13 @@
         "Three.js",
         "Emotional Design"
       ],
+      "tags_zh": [
+        "3D交互",
+        "创意编程",
+        "叙事设计",
+        "Three.js",
+        "情感化设计"
+      ],
       "links": {
         "demo": "https://birthday-stays-open.vercel.app",
         "repo": "https://github.com/carpediemzzsssww-cpu/birthday-stays-open",
@@ -216,17 +683,21 @@
       "role_zh": "设计与开发",
       "outcome_zh": "七种天气 · 可探索的回忆物件 · 收集回忆后解锁蛋糕、许愿与信件",
       "medium_zh": "七种天气、一屋子回忆、一封信",
-      "tags_zh": [
-        "3D交互",
-        "创意编程",
-        "叙事设计",
-        "Three.js",
-        "情感化设计"
-      ],
       "demoLabel_zh": "走进生日小屋"
     },
     {
       "slug": "bloom-photo",
+      "category": "studio",
+      "keywords": [
+        "图片",
+        "花束",
+        "粒子",
+        "摄影",
+        "图像",
+        "particle art",
+        "photography",
+        "photo"
+      ],
       "title": "BLOOM Photo",
       "oneLiner": "Turn a photograph into a particle artwork that grows from a point you choose",
       "featured": false,
@@ -234,7 +705,6 @@
       "role": "Design & Development",
       "time": "2026.08",
       "date": "2026-08-30",
-      "exhibit": true,
       "medium": "One photo, one point, a field of particles",
       "outcome": "Choose a bloom origin · shape particles and color · export high-resolution PNG or MP4, entirely in the browser",
       "tags": [
@@ -242,7 +712,16 @@
         "Generative Art",
         "WebGL",
         "Interaction Design",
-        "Local-first"
+        "Local-first",
+        "Photography"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "生成艺术",
+        "WebGL",
+        "交互设计",
+        "本地优先",
+        "摄影"
       ],
       "links": {
         "demo": "https://bloom1-kappa.vercel.app",
@@ -255,17 +734,18 @@
       "role_zh": "设计与开发",
       "outcome_zh": "自选生长起点 · 调节粒子结构与色彩 · 浏览器本地处理并导出高清 PNG 或 MP4",
       "medium_zh": "一张照片、一个起点、一片粒子",
-      "tags_zh": [
-        "创意编程",
-        "生成艺术",
-        "WebGL",
-        "交互设计",
-        "本地优先"
-      ],
       "demoLabel_zh": "体验 BLOOM Photo"
     },
     {
       "slug": "case-study-skill",
+      "category": "tools",
+      "keywords": [
+        "作品集",
+        "案例分析",
+        "复盘",
+        "portfolio",
+        "case study"
+      ],
       "title": "Case Study Generator",
       "oneLiner": "A Claude Code skill that creates polished, interactive case study pages from project materials",
       "featured": false,
@@ -278,6 +758,11 @@
         "Product Design",
         "Claude Code Skill"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "产品设计",
+        "Claude Code Skill"
+      ],
       "links": {},
       "title_zh": "Case Study 生成器",
       "oneLiner_zh": "把项目材料变成好看的交互式案例页",
@@ -285,7 +770,120 @@
       "outcome_zh": "展示/拆解两种模式 · 滚动动画 · 指标卡片 · 前后对比滑块 · 编辑级排版"
     },
     {
+      "slug": "christmas-snow-globe",
+      "category": "objects",
+      "keywords": [
+        "圣诞节",
+        "水晶球",
+        "雪球",
+        "冬天",
+        "冬日",
+        "旋转木马",
+        "八音盒",
+        "体感",
+        "驯鹿",
+        "雪橇",
+        "节日",
+        "Christmas",
+        "snowglobe",
+        "music box",
+        "carousel",
+        "winter",
+        "shake"
+      ],
+      "title": "Christmas Snow Globe",
+      "oneLiner": "Shake up the snow. Six little lights bring a sleigh over the rooftops.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/christmas-snow-globe-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-09",
+      "medium": "Glass, a winding key, six amber lights",
+      "outcome": "Motion and touch controls · Wind-up music box · A Christmas Eve finale you can replay",
+      "tags": [
+        "3D Interaction",
+        "Interaction Design",
+        "Sound Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "交互设计",
+        "声音设计"
+      ],
+      "links": {
+        "demo": "https://christmas-snow-globe-gray.vercel.app/",
+        "caseStudy": "case-studies/christmas-snow-globe/index.html"
+      },
+      "title_zh": "圣诞水晶球",
+      "oneLiner_zh": "摇起一场雪，点亮六盏灯，等驯鹿拉着雪橇飞过屋顶",
+      "coverAlt_zh": "玻璃球里有一棵松树、一座旋转木马和几间姜饼屋",
+      "role_zh": "设计与开发",
+      "outcome_zh": "体感和触摸扬雪 · 发条八音盒 · 可重看的圣诞夜终幕",
+      "medium_zh": "玻璃、发条、六颗琥珀灯",
+      "demoLabel_zh": "摇一摇水晶球"
+    },
+    {
+      "slug": "christmas-tree",
+      "category": "studio",
+      "keywords": [
+        "节日",
+        "冬日",
+        "圣诞节",
+        "圣诞树",
+        "海报",
+        "手绘",
+        "丝印",
+        "灯串",
+        "印刷",
+        "Christmas",
+        "winter",
+        "holiday",
+        "poster",
+        "screen print",
+        "lights"
+      ],
+      "title": "Merry Christmas",
+      "oneLiner": "Draw a string of lights, then turn the tree to see where it went.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/christmas-tree-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-05",
+      "medium": "Canvas 2D, ink, a string of lights",
+      "outcome": "Three print styles · Decorations turn with the branches · PNG export",
+      "tags": [
+        "Creative Coding",
+        "Canvas 2D",
+        "3D Interaction",
+        "Interaction Design"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "Canvas 2D",
+        "3D交互",
+        "交互设计"
+      ],
+      "links": {
+        "caseStudy": "case-studies/christmas-tree/index.html"
+      },
+      "title_zh": "亲手挂灯的圣诞树",
+      "oneLiner_zh": "在树上画一串灯，把树转过去，看看刚才那一笔绕到了哪里",
+      "coverAlt_zh": "颗粒感的绿底圣诞海报上，一圈圈灯串沿着树往下绕",
+      "role_zh": "设计与开发",
+      "outcome_zh": "信号、丝印、纸本三种风格 · 装饰跟着树枝转动 · 可存为 PNG",
+      "medium_zh": "Canvas 2D、油墨、一串灯"
+    },
+    {
       "slug": "chrysalis",
+      "category": "tools",
+      "keywords": [
+        "日记",
+        "情绪",
+        "总结",
+        "journal",
+        "diary",
+        "reflection"
+      ],
       "title": "Chrysalis",
       "oneLiner": "A butterfly-themed mobile journaling PWA built for daily reflection — private, local-first, and AI-powered",
       "featured": false,
@@ -298,6 +896,11 @@
         "Prototyping",
         "Product Design"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "原型设计",
+        "产品设计"
+      ],
       "links": {
         "demo": "https://chrysalis-pink.vercel.app",
         "repo": "https://github.com/carpediemzzsssww-cpu/chrysalis"
@@ -309,6 +912,15 @@
     },
     {
       "slug": "clone-me",
+      "category": "tools",
+      "keywords": [
+        "数字人",
+        "聊天",
+        "分身",
+        "digital twin",
+        "chatbot",
+        "persona"
+      ],
       "title": "Clone Me — AI Digital Twin Builder",
       "oneLiner": "A Claude Code skill that generates personalized AI chatbots from your identity materials",
       "featured": false,
@@ -322,6 +934,11 @@
         "Prototyping",
         "Claude Code Skill"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "原型设计",
+        "Claude Code Skill"
+      ],
       "links": {
         "repo": "https://github.com/carpediemzzsssww-cpu/clone-me"
       },
@@ -332,6 +949,16 @@
     },
     {
       "slug": "delay-the-end",
+      "category": "games",
+      "keywords": [
+        "文字游戏",
+        "策略游戏",
+        "同人",
+        "多结局",
+        "strategy",
+        "fiction",
+        "endings"
+      ],
       "title": "Delay the End",
       "oneLiner": "A fan-made narrative strategy web game — bargain with fate, delay what's already written",
       "featured": true,
@@ -342,7 +969,14 @@
       "tags": [
         "Narrative Design",
         "Systems Design",
-        "Vanilla JS"
+        "Vanilla JS",
+        "Game Design"
+      ],
+      "tags_zh": [
+        "叙事设计",
+        "系统设计",
+        "Vanilla JS",
+        "游戏设计"
       ],
       "links": {
         "demo": "https://carpediemzzsssww-cpu.github.io/delay-the-end/"
@@ -353,7 +987,122 @@
       "outcome_zh": "7 轮博弈 · 5 个结局 · 18 人测试 · 中英双语 · 蒙特卡洛模拟 · 原生 JS"
     },
     {
+      "slug": "diagon-alley-winter-post",
+      "category": "worlds",
+      "keywords": [
+        "魔法街道",
+        "对角巷",
+        "哈利波特",
+        "冬天",
+        "冬日",
+        "魔杖",
+        "咒语",
+        "扫帚",
+        "飞行",
+        "Harry Potter",
+        "magic",
+        "spells",
+        "winter",
+        "wand",
+        "flight"
+      ],
+      "title": "Diagon Alley · Winter Post",
+      "oneLiner": "Try the same spell in four shops. See what makes it into your letter.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/diagon-alley-winter-post-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-23",
+      "medium": "Three.js, a wand, a shopping list",
+      "outcome": "Four shops · Nine spells · Cast with your voice, trace a gesture or hold a key",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Game Design",
+        "Narrative Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "游戏设计",
+        "叙事设计"
+      ],
+      "links": {
+        "caseStudy": "case-studies/diagon-alley-winter-post/index.html"
+      },
+      "title_zh": "对角巷｜雪夜来信",
+      "oneLiner_zh": "在四家店里念同一句咒语，看看哪件小事会写进你的来信",
+      "coverAlt_zh": "黄昏时橱窗亮起，石板路一直通向街角白色的古灵阁",
+      "role_zh": "设计与开发",
+      "outcome_zh": "四间商店 · 九道咒语 · 可以开口念、沿着星点描画，或按住按键施法",
+      "medium_zh": "Three.js、一根魔杖、一张开学清单"
+    },
+    {
+      "slug": "encore",
+      "category": "worlds",
+      "keywords": [
+        "音乐剧小镇",
+        "歌剧魅影",
+        "汉密尔顿",
+        "歌剧院",
+        "贡多拉",
+        "运河",
+        "舞会",
+        "钟楼",
+        "剧场",
+        "猫",
+        "舞台",
+        "musical theatre",
+        "canal",
+        "gondola",
+        "opera",
+        "clock tower",
+        "stage",
+        "Hamilton"
+      ],
+      "title": "Encore!",
+      "oneLiner": "Arrive by gondola. At eight, raise the chandelier. At midnight, follow the cat.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/encore-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-17",
+      "medium": "Three.js, five musicals, a canal",
+      "outcome": "A town on a theatre timetable · Walk, sail or take a seat · Rewind the street to a winter ball",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Narrative Design",
+        "Spatial UI"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "叙事设计",
+        "空间界面"
+      ],
+      "links": {
+        "caseStudy": "case-studies/encore/index.html"
+      },
+      "title_zh": "Encore!｜音乐剧小镇",
+      "oneLiner_zh": "坐贡多拉进城。八点去剧院升起吊灯，午夜跟着一只猫走",
+      "coverAlt_zh": "玫瑰色晚霞下，一座石桥跨过运河，岸边立着路灯",
+      "role_zh": "设计与开发",
+      "outcome_zh": "按剧目时间运转的小镇 · 步行、乘船和入座 · 拉下那根杆，整条街倒回雪夜舞会",
+      "medium_zh": "Three.js、五部音乐剧、一条运河"
+    },
+    {
       "slug": "fanjian-flashcards",
+      "category": "tools",
+      "keywords": [
+        "繁简",
+        "汉字",
+        "记忆",
+        "复习",
+        "闪卡",
+        "Chinese",
+        "spaced repetition"
+      ],
       "title": "Traditional → Simplified Flashcards",
       "oneLiner": "Offline spaced-repetition flashcards for 450 traditional–simplified character pairs",
       "featured": false,
@@ -367,6 +1116,11 @@
         "Prototyping",
         "Local-first"
       ],
+      "tags_zh": [
+        "产品设计",
+        "原型设计",
+        "本地优先"
+      ],
       "links": {
         "demo": "https://fanjian-zika.vercel.app",
         "caseStudy": "case-studies/fanjian-flashcards/index.html"
@@ -376,15 +1130,125 @@
       "coverAlt_zh": "两张手机截图：卡片正面的繁体「礙」和翻面后的简体「碍」",
       "role_zh": "设计与开发",
       "outcome_zh": "450 组繁简字 · 复习间隔 1、3、7、16、35 天 · 每天 20 个新字 · 离线可用，进度只存本机",
-      "tags_zh": [
-        "产品设计",
-        "原型设计",
-        "本地优先"
-      ],
       "demoLabel_zh": "开始翻卡"
     },
     {
+      "slug": "folio35-calendar",
+      "category": "studio",
+      "keywords": [
+        "月历",
+        "日历",
+        "相册",
+        "照片",
+        "胶片",
+        "时间轴",
+        "视频",
+        "短片",
+        "摄影",
+        "影集",
+        "photographs",
+        "photos",
+        "film",
+        "calendar",
+        "slideshow",
+        "video"
+      ],
+      "title": "FOLIO 35",
+      "oneLiner": "Give each photograph a date, then watch a month develop one frame at a time.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/folio35-calendar-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-06",
+      "medium": "A calendar, a roll of film, one month",
+      "outcome": "Batch import · Drag to change the date · Still image and short film",
+      "tags": [
+        "Photography",
+        "Interaction Design",
+        "Local-first"
+      ],
+      "tags_zh": [
+        "摄影",
+        "交互设计",
+        "本地优先"
+      ],
+      "links": {
+        "caseStudy": "case-studies/folio35-calendar/index.html"
+      },
+      "title_zh": "拾光月历｜FOLIO 35",
+      "oneLiner_zh": "把照片放回日历，按下放映键，看一个月逐格显影",
+      "coverAlt_zh": "蓝色暮光和杉树上方，十二月的日历格里放着一张张照片",
+      "role_zh": "设计与开发",
+      "outcome_zh": "批量装片 · 拖动换日 · 静态月历和放映短片",
+      "medium_zh": "一本月历、一卷胶片、一个月"
+    },
+    {
+      "slug": "footprints-globe",
+      "category": "objects",
+      "keywords": [
+        "旅行",
+        "足迹",
+        "地图",
+        "地球仪",
+        "相册",
+        "照片",
+        "城市",
+        "travel",
+        "map",
+        "photos",
+        "brass"
+      ],
+      "title": "Footprints",
+      "oneLiner": "A brass globe for the places you've been. Press play and they light up in order, then make one of your own",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/footprints-globe-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.10",
+      "date": "2026-10-10",
+      "medium": "A globe, a timeline, an odometer",
+      "outcome": "Cities light up along a timeline · an odometer and an equator that winds up your distance · import your Google data or photos, kept on your device · open source",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Local-first",
+        "Interaction Design",
+        "Photography"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "本地优先",
+        "交互设计",
+        "摄影"
+      ],
+      "links": {
+        "demo": "https://footprints-globe.vercel.app",
+        "repo": "https://github.com/carpediemzzsssww-cpu/footprints-globe",
+        "caseStudy": "case-studies/footprints-globe/index.html"
+      },
+      "title_zh": "Footprints｜足迹地球仪",
+      "oneLiner_zh": "一只会讲旅行故事的黄铜地球仪。按下播放，城市按去的先后亮起；也能在浏览器里做一只自己的",
+      "coverAlt_zh": "暗色书房里一只发光的黄铜地球仪，底部是一条旅行时间轴",
+      "role_zh": "设计与开发",
+      "outcome_zh": "城市沿时间轴依次点亮 · 里程表和赤道刻线一起缠上走过的距离 · 可导入 Google 数据或照片，只存在本机 · 开源",
+      "medium_zh": "一只地球仪、一条时间轴、一个里程表",
+      "demoLabel_zh": "转一转地球仪"
+    },
+    {
       "slug": "garden-giverny",
+      "category": "worlds",
+      "keywords": [
+        "法国",
+        "吉维尼",
+        "印象派",
+        "种花",
+        "四季",
+        "睡莲",
+        "Monet",
+        "France",
+        "gardening",
+        "seasons"
+      ],
       "title": "GARDEN",
       "oneLiner": "A painterly Giverny-inspired garden to wander, plant, and watch through a year",
       "featured": false,
@@ -401,6 +1265,12 @@
         "Spatial UI",
         "Three.js"
       ],
+      "tags_zh": [
+        "3D交互",
+        "创意编程",
+        "空间界面",
+        "Three.js"
+      ],
       "links": {
         "demo": "https://garden-giverny.vercel.app",
         "caseStudy": "case-studies/garden-giverny/index.html"
@@ -411,16 +1281,327 @@
       "role_zh": "设计与开发",
       "outcome_zh": "20 种花按吉维尼花历开放 · 05:00 到 22:00 的光线 · 能走进粉屋和温室 · 最多 2,400 处种植与布置",
       "medium_zh": "Three.js、二十种花、一整年",
-      "tags_zh": [
-        "3D交互",
-        "创意编程",
-        "空间界面",
-        "Three.js"
-      ],
       "demoLabel_zh": "走进花园"
     },
     {
+      "slug": "golden-snitch-2026",
+      "category": "studio",
+      "keywords": [
+        "年度回顾",
+        "年终总结",
+        "相册",
+        "照片",
+        "影片",
+        "短片",
+        "海报",
+        "哈利波特",
+        "魔法",
+        "Harry Potter",
+        "year in review",
+        "photos",
+        "video",
+        "poster"
+      ],
+      "title": "I Open at the Close",
+      "oneLiner": "Catch a winged ball of gold and turn a year of photos into a short film.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/golden-snitch-2026-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-20",
+      "medium": "Starlight, a camera roll, a year",
+      "outcome": "Five ways to catch a photo · 1080 × 1920 film and poster · Photos stay on your device",
+      "tags": [
+        "Creative Coding",
+        "Photography",
+        "Interaction Design",
+        "Local-first"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "摄影",
+        "交互设计",
+        "本地优先"
+      ],
+      "links": {
+        "demo": "https://golden-snitch-2026.vercel.app/",
+        "caseStudy": "case-studies/golden-snitch-2026/index.html"
+      },
+      "title_zh": "金色飞贼｜2026 记忆存档",
+      "oneLiner_zh": "抓住那一小团金光，把这一年的照片收进一支竖屏短片",
+      "coverAlt_zh": "深色星图上，一枚金色飞贼在 2026 字样下展开双翅",
+      "role_zh": "设计与开发",
+      "outcome_zh": "五种照片捕捉效果 · 1080 × 1920 竖屏影片和海报 · 照片在本机处理",
+      "medium_zh": "星图、相册、一年",
+      "demoLabel_zh": "制作年册"
+    },
+    {
+      "slug": "heytea-paper-house",
+      "category": "objects",
+      "keywords": [
+        "圣诞节",
+        "冬日",
+        "茶碗",
+        "纸屋",
+        "手绘",
+        "拆礼物",
+        "礼盒",
+        "干杯",
+        "打字机",
+        "Christmas",
+        "tea bowl",
+        "paper",
+        "gift",
+        "illustration"
+      ],
+      "title": "Paper House · HEYTEA",
+      "oneLiner": "Unfold an envelope into a house, then unwrap a ceramic tea bowl.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/heytea-paper-house-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-22",
+      "medium": "Canvas, pencil lines, glazed ceramic",
+      "outcome": "A hand-drawn opening · A 3D gift box and tea bowl · A typewritten ending",
+      "tags": [
+        "Interaction Design",
+        "Creative Coding",
+        "Canvas 2D",
+        "Three.js"
+      ],
+      "tags_zh": [
+        "交互设计",
+        "创意编程",
+        "Canvas 2D",
+        "Three.js"
+      ],
+      "links": {
+        "demo": "https://paper-house-iota.vercel.app/",
+        "caseStudy": "case-studies/heytea-paper-house/index.html"
+      },
+      "title_zh": "喜茶｜圣诞纸屋",
+      "oneLiner_zh": "拆开一封信，支起一间红屋顶的纸房子，再捧起茶碗碰个杯",
+      "coverAlt_zh": "白纸小屋顶着一片红屋顶，墙边画着一个小人",
+      "role_zh": "设计与开发",
+      "outcome_zh": "手绘信封与纸屋 · 三维礼盒和茶碗 · 打字机收尾",
+      "medium_zh": "Canvas、铅笔线条、陶瓷釉面",
+      "demoLabel_zh": "拆开信封"
+    },
+    {
+      "slug": "hogwarts-castle",
+      "category": "worlds",
+      "keywords": [
+        "哈利波特",
+        "霍格沃茨",
+        "魔法",
+        "城堡",
+        "活点地图",
+        "校园",
+        "礼堂",
+        "四季",
+        "同人",
+        "Harry Potter",
+        "castle",
+        "magic",
+        "map",
+        "seasons",
+        "exploration"
+      ],
+      "title": "Hogwarts Castle",
+      "oneLiner": "Look down at the castle, then go inside and leave footprints on the map.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/hogwarts-castle-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-06",
+      "medium": "Three.js, a castle, a folded map",
+      "outcome": "Aerial and first-person views · Walkable interiors · Changing seasons and weather",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Spatial UI"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "空间界面"
+      ],
+      "links": {
+        "demo": "https://hogwarts-castle-delta.vercel.app/",
+        "caseStudy": "case-studies/hogwarts-castle/index.html"
+      },
+      "title_zh": "霍格沃茨｜城堡漫游",
+      "oneLiner_zh": "先从空中看一眼城堡，走进礼堂，再去活点地图上找自己的脚印",
+      "coverAlt_zh": "绿色山谷上空俯瞰城堡、高塔和庭院",
+      "role_zh": "设计与开发",
+      "outcome_zh": "俯瞰与第一人称漫游 · 可进入的室内空间 · 季节和天气变化",
+      "medium_zh": "Three.js、一座城堡、一张折叠地图",
+      "demoLabel_zh": "去城堡走走"
+    },
+    {
+      "slug": "howls-moving-castle",
+      "category": "worlds",
+      "keywords": [
+        "水彩",
+        "城堡",
+        "草坡",
+        "风铃",
+        "天空",
+        "飞行",
+        "季节",
+        "同人",
+        "奇幻",
+        "旅行",
+        "Howl",
+        "castle",
+        "watercolour",
+        "flight",
+        "fantasy",
+        "wind chime"
+      ],
+      "title": "Howl’s Moving Castle",
+      "oneLiner": "Turn the dial on the door. The meadow under your feet becomes a harbour.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/howls-moving-castle-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-05",
+      "medium": "Watercolour, five doorways, a wind chime",
+      "outcome": "Five places to explore · A clock you can set by hand · Letters, companions and flight",
+      "tags": [
+        "3D Interaction",
+        "Game Design",
+        "Narrative Design",
+        "Creative Coding"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "游戏设计",
+        "叙事设计",
+        "创意编程"
+      ],
+      "links": {
+        "demo": "https://howls-moving-castle-eosin.vercel.app/",
+        "caseStudy": "case-studies/howls-moving-castle/index.html"
+      },
+      "title_zh": "哈尔的移动城堡",
+      "oneLiner_zh": "转动门上的色盘，脚下的草坡就换成了海港",
+      "coverAlt_zh": "拼接的小城堡走过开满白花的草坡，旁边立着风车",
+      "role_zh": "设计与开发",
+      "outcome_zh": "五处可探索的风景 · 能拨动指针的小钟 · 送信、结伴和飞行",
+      "medium_zh": "水彩、五扇门、一串风铃",
+      "demoLabel_zh": "转动色盘"
+    },
+    {
+      "slug": "island-for-you",
+      "category": "worlds",
+      "keywords": [
+        "礼物",
+        "海岛",
+        "生日",
+        "纪念",
+        "birthday",
+        "gift",
+        "memories"
+      ],
+      "title": "An Island for You",
+      "oneLiner": "A small 3D island to explore, and to celebrate anything on. It began as a birthday gift and is now open for anyone to remix",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/island-for-you-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.10",
+      "date": "2026-10-20",
+      "medium": "Three.js, nine places, one long table",
+      "outcome": "9 places with no required order · a long table to celebrate anything, any time · a camera and a journal · open source, with a remix guide",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Emotional Design",
+        "Narrative Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "情感化设计",
+        "叙事设计"
+      ],
+      "links": {
+        "demo": "https://island-for-you.vercel.app",
+        "repo": "https://github.com/carpediemzzsssww-cpu/island-for-you",
+        "caseStudy": "case-studies/island-for-you/index.html"
+      },
+      "title_zh": "小岛一直在这里",
+      "oneLiner_zh": "一座可以探索、拍照，也可以庆祝任何小事的 3D 小岛。原本是生日礼物，现在开源给大家二创",
+      "coverAlt_zh": "浅蓝绿色的海里有一座小岛，岛上有灯塔、彩色房子和椰子树",
+      "role_zh": "设计与开发",
+      "outcome_zh": "九个地方，没有必须的顺序 · 岛心长桌，随时庆祝任何小事 · 相机和手账 · 开源，附二创教程",
+      "medium_zh": "Three.js、九个地方、一张长桌",
+      "demoLabel_zh": "上岛"
+    },
+    {
+      "slug": "later-summer",
+      "category": "games",
+      "keywords": [
+        "意大利",
+        "夏天",
+        "海边",
+        "小镇",
+        "骑行",
+        "照片",
+        "七天",
+        "回忆",
+        "单车",
+        "Italy",
+        "summer",
+        "sea",
+        "photographs",
+        "bicycle",
+        "first person"
+      ],
+      "title": "LATER! · A Summer in Italy",
+      "oneLiner": "Take a picture on day one. Come back in the rain on day six.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/later-summer-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-17",
+      "medium": "Three.js, seven days, a pocket camera",
+      "outcome": "A walkable coast · Locations marked by hand · A day ends when you decide to sleep",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Narrative Design",
+        "Photography"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "叙事设计",
+        "摄影"
+      ],
+      "links": {
+        "caseStudy": "case-studies/later-summer/index.html"
+      },
+      "title_zh": "LATER!｜意大利的夏天",
+      "oneLiner_zh": "第一天拍一张照片。第六天下雨的时候，回到拍照的地方",
+      "coverAlt_zh": "夕阳下的小船停在礁石外，阳光一直透到水底",
+      "role_zh": "设计与开发",
+      "outcome_zh": "可以步行和骑车的海岸 · 手动标记拍照地点 · 睡下以后，才会到明天",
+      "medium_zh": "Three.js、七天、一台随身相机"
+    },
+    {
       "slug": "liaozhai-by-night",
+      "category": "games",
+      "keywords": [
+        "聊斋志异",
+        "志怪",
+        "灯笼",
+        "国风",
+        "古卷",
+        "ghost stories",
+        "lantern",
+        "folklore"
+      ],
       "title": "Night Walk in Liaozhai",
       "oneLiner": "Carry a lantern into a night-time scroll painting and meet its strange tales",
       "featured": false,
@@ -428,13 +1609,18 @@
       "role": "Design & Development",
       "time": "2026.08",
       "date": "2026-08-24",
-      "exhibit": true,
       "medium": "Ink, a lantern, three scrolls, nine encounters",
       "outcome": "3 scrolls, 9 encounters · lantern, ink-ripple and firefly interactions · a seal for every finished scroll · two-finger panning on phones",
       "tags": [
         "Interaction Design",
         "Narrative Design",
         "Creative Coding",
+        "WebGL"
+      ],
+      "tags_zh": [
+        "交互设计",
+        "叙事设计",
+        "创意编程",
         "WebGL"
       ],
       "links": {
@@ -447,16 +1633,73 @@
       "role_zh": "设计与开发",
       "outcome_zh": "三卷画，九段奇遇 · 提灯、叩墨、萤光三种互动 · 一卷遇齐，钤一枚印 · 手机上双指移卷",
       "medium_zh": "墨、一盏灯、三卷画、九段奇遇",
-      "tags_zh": [
-        "交互设计",
-        "叙事设计",
-        "创意编程",
-        "WebGL"
-      ],
       "demoLabel_zh": "点此入画"
     },
     {
+      "slug": "little-world-lab",
+      "category": "worlds",
+      "keywords": [
+        "生态瓶",
+        "玻璃球",
+        "模拟经营",
+        "天气",
+        "微缩",
+        "养成",
+        "小羊",
+        "种树",
+        "生态系统",
+        "terrarium",
+        "miniature",
+        "ecosystem",
+        "weather",
+        "sheep",
+        "garden"
+      ],
+      "title": "Little World Lab",
+      "oneLiner": "Plant a tree, add a sheep and turn a brass dial to make it rain.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/little-world-lab-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.10",
+      "date": "2026-10-15",
+      "medium": "Three.js, a glass dome, two dials",
+      "outcome": "13 kinds of objects · Four weather settings · Time runs up to 20×",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Interaction Design",
+        "Local-first"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "交互设计",
+        "本地优先"
+      ],
+      "links": {
+        "caseStudy": "case-studies/little-world-lab/index.html"
+      },
+      "title_zh": "小小世界实验室｜生态瓶",
+      "oneLiner_zh": "种一棵树，放一只羊，拧一下黄铜旋钮，借一场雨",
+      "coverAlt_zh": "木桌上的玻璃生态瓶里，树木环绕着小屋和风车",
+      "role_zh": "设计与开发",
+      "outcome_zh": "13 种摆件 · 四种天气 · 最快可以把时间调到 20 倍",
+      "medium_zh": "Three.js、玻璃罩、两只旋钮"
+    },
+    {
       "slug": "lot-665-the-opera",
+      "category": "objects",
+      "keywords": [
+        "音乐剧",
+        "八音盒",
+        "歌剧魅影",
+        "机械",
+        "发条",
+        "巴黎",
+        "Phantom of the Opera",
+        "music box",
+        "Paris"
+      ],
       "title": "Lot 665 · The Opera",
       "oneLiner": "An 1881 Paris music box: wind it up, and a tiny opera house performs inside",
       "featured": false,
@@ -473,6 +1716,12 @@
         "Narrative Design",
         "Three.js"
       ],
+      "tags_zh": [
+        "3D交互",
+        "创意编程",
+        "叙事设计",
+        "Three.js"
+      ],
       "links": {
         "demo": "https://music-box-phantom.vercel.app",
         "caseStudy": "case-studies/lot-665-the-opera/index.html"
@@ -483,16 +1732,170 @@
       "role_zh": "设计与开发",
       "outcome_zh": "上满三圈发条才会醒 · 吊灯、池座和地下湖舞台依次展开 · 16 枚藏起来的圆章 · 集齐开一场假面舞会",
       "medium_zh": "Three.js、一段《歌剧魅影》现场录音、16 枚藏起来的圆章",
-      "tags_zh": [
-        "3D交互",
-        "创意编程",
-        "叙事设计",
-        "Three.js"
-      ],
       "demoLabel_zh": "拧上发条"
     },
     {
+      "slug": "luojia-chronicle",
+      "category": "objects",
+      "keywords": [
+        "武汉大学",
+        "珞珈",
+        "报纸",
+        "新闻",
+        "英语",
+        "课堂展示",
+        "打字机",
+        "交互阅读",
+        "纸张",
+        "paper",
+        "editorial",
+        "newspaper",
+        "typewriter",
+        "classroom"
+      ],
+      "title": "Luojia Chronicle",
+      "oneLiner": "Type the opening line. The fifth slip of paper unfolds into a newspaper.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/luojia-chronicle-cover.webp",
+      "role": "Interaction Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-10",
+      "medium": "A typewriter, five slips, one edition",
+      "outcome": "Live typing · Scroll through the opening · Enlarge clippings and unfold the closing note",
+      "tags": [
+        "Interaction Design",
+        "Creative Coding",
+        "Typography"
+      ],
+      "tags_zh": [
+        "交互设计",
+        "创意编程",
+        "字体排印"
+      ],
+      "links": {
+        "caseStudy": "case-studies/luojia-chronicle/index.html"
+      },
+      "title_zh": "珞珈纪事｜Luojia Chronicle",
+      "oneLiner_zh": "敲下开场白，等打字机吐出第五张纸，一份英文报纸就摊开了",
+      "coverAlt_zh": "蓝黑色打字机的滚筒上夹着一页印有 Luojia Chronicle 的纸",
+      "role_zh": "交互设计与开发",
+      "outcome_zh": "现场打字 · 滚动出纸 · 放大剪报、展开致谢",
+      "medium_zh": "一台打字机、五张纸、一份报纸"
+    },
+    {
+      "slug": "mistpane",
+      "category": "objects",
+      "keywords": [
+        "雾气",
+        "玻璃",
+        "窗户",
+        "雨滴",
+        "水汽",
+        "物理",
+        "window",
+        "condensation",
+        "glass",
+        "water"
+      ],
+      "title": "Mistpane",
+      "oneLiner": "A winter window to breathe on and write through, where the fog gathers into drops that slide down",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/mistpane-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-06",
+      "exhibit": true,
+      "medium": "WebGL, a breath, eight travel photos",
+      "outcome": "Fog simulated cell by cell, shaded in WebGL · drops that form on their own and slide in stick-slip steps · 8 travel photos or your own · aircraft, train or frameless window · open source (MIT)",
+      "tags": [
+        "Creative Coding",
+        "WebGL",
+        "Interaction Design",
+        "Emotional Design",
+        "Physics"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "WebGL",
+        "交互设计",
+        "情感化设计",
+        "物理模拟"
+      ],
+      "links": {
+        "demo": "https://mistpane.vercel.app",
+        "repo": "https://github.com/carpediemzzsssww-cpu/mistpane",
+        "caseStudy": "case-studies/mistpane/index.html"
+      },
+      "title_zh": "哈气｜Mistpane",
+      "oneLiner_zh": "一扇可以哈气、擦雾、写字的窗。雾厚的地方会聚成水珠，一顿一顿地滑下来",
+      "coverAlt_zh": "起雾的玻璃上擦出一颗心，笔画里透出金色的晚霞，玻璃上挂着细小的水珠",
+      "role_zh": "设计与开发",
+      "outcome_zh": "水汽逐格模拟，WebGL 着色 · 水珠自己成核，一顿一顿地滑下 · 8 张旅行照片，也能换成自己的 · 飞机舷窗、火车窗、无框玻璃 · MIT 开源",
+      "medium_zh": "WebGL、一口哈气、八张旅行照片",
+      "demoLabel_zh": "对着窗哈气"
+    },
+    {
+      "slug": "monster-apartment",
+      "category": "games",
+      "keywords": [
+        "万圣节",
+        "屋顶",
+        "派对",
+        "南瓜",
+        "明信片",
+        "Halloween",
+        "pumpkins",
+        "party"
+      ],
+      "title": "Monster Apartment",
+      "oneLiner": "A Halloween apartment block where you help four little monsters get the rooftop party ready before dark",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/monster-apartment-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.10",
+      "date": "2026-10-31",
+      "exhibit": true,
+      "medium": "Three.js, four neighbours, one Halloween night",
+      "outcome": "4 neighbours, 4 small wishes · the sky darkens a little with every task · carve and plant pumpkins, switch any window's light · stamps, a rooftop group photo and fireworks",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Narrative Design",
+        "Interaction Design",
+        "Game Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "叙事设计",
+        "交互设计",
+        "游戏设计"
+      ],
+      "links": {
+        "demo": "https://hallowween-house.vercel.app",
+        "caseStudy": "case-studies/monster-apartment/index.html"
+      },
+      "title_zh": "小怪物公寓",
+      "oneLiner_zh": "一栋住着小怪物的万圣节公寓。天黑之前，帮四位邻居把屋顶派对准备好",
+      "coverAlt_zh": "黄昏的紫色屋顶上挂着彩旗，南瓜头邻居和戴女巫帽的黑猫站在一起",
+      "role_zh": "设计与开发",
+      "outcome_zh": "四位邻居、四个小心愿 · 每做完一件，天就暗一点 · 雕南瓜灯、种南瓜，每扇窗的灯都能开关 · 集邮票，屋顶大合照，放烟花",
+      "medium_zh": "Three.js、四位邻居、一个万圣夜",
+      "demoLabel_zh": "推开门"
+    },
+    {
       "slug": "netease-hi-echo-research",
+      "category": "research",
+      "keywords": [
+        "网易",
+        "口语",
+        "语音",
+        "学习",
+        "英语",
+        "English learning",
+        "pronunciation",
+        "UX"
+      ],
       "title": "NetEase Hi Echo — User Research",
       "oneLiner": "Led a 17-person team to understand what AI English learners actually need",
       "featured": true,
@@ -505,6 +1908,11 @@
         "Product Strategy",
         "AI/ML"
       ],
+      "tags_zh": [
+        "用户研究",
+        "产品策略",
+        "AI/ML"
+      ],
       "links": {
         "demo": "case-studies/netease-hi-echo/index.html"
       },
@@ -514,7 +1922,124 @@
       "outcome_zh": "1,287 份问卷 · 三城跑用户 · 78 页报告被网易有道产品组采纳 · 校级一等奖 (2/18)"
     },
     {
+      "slug": "noel-carousel",
+      "category": "objects",
+      "keywords": [
+        "圣诞节",
+        "冬天",
+        "冬日",
+        "雪夜",
+        "游乐园",
+        "发条",
+        "八音盒",
+        "音乐",
+        "抓环",
+        "礼物",
+        "Christmas",
+        "winter",
+        "music box",
+        "carousel",
+        "brass ring"
+      ],
+      "title": "Noël · Snowfall Carousel",
+      "oneLiner": "Push the carousel backwards and hear the tune run back with it.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/noel-carousel-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-07",
+      "medium": "Three.js, a spring, a brass ring",
+      "outcome": "Notes triggered by rotation · A ride at saddle height · Eight gifts to collect",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Sound Design",
+        "Physics"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "声音设计",
+        "物理模拟"
+      ],
+      "links": {
+        "caseStudy": "case-studies/noel-carousel/index.html"
+      },
+      "title_zh": "雪夜旋转木马",
+      "oneLiner_zh": "把木马往回推，刚才那几个音也会倒着走",
+      "coverAlt_zh": "紫色雪夜里，街灯照亮一座双层旋转木马",
+      "role_zh": "设计与开发",
+      "outcome_zh": "按转角拨响音符 · 骑乘视角抓环 · 八件可收集的礼物",
+      "medium_zh": "Three.js、一根发条、一只铜环"
+    },
+    {
+      "slug": "noel-christmas-market",
+      "category": "worlds",
+      "keywords": [
+        "圣诞节",
+        "圣诞集市",
+        "法国",
+        "斯特拉斯堡",
+        "阿尔萨斯",
+        "冬天",
+        "冬日",
+        "手作",
+        "烟花",
+        "摩天轮",
+        "节日",
+        "Strasbourg",
+        "Alsace",
+        "France",
+        "winter",
+        "crafts",
+        "fireworks"
+      ],
+      "title": "Noël · Christmas Market",
+      "oneLiner": "Make a mug across the bridge. Bring it back for hot chocolate.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/noel-christmas-market-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-15",
+      "medium": "Three.js, six stalls, a winter evening",
+      "outcome": "Six craft stalls · A house to light up · A camera that prints postcards",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Game Design",
+        "Interaction Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "游戏设计",
+        "交互设计"
+      ],
+      "links": {
+        "caseStudy": "case-studies/noel-christmas-market/index.html"
+      },
+      "title_zh": "Noël｜圣诞集市",
+      "oneLiner_zh": "过桥捏一只杯子，带回主街装热巧克力",
+      "coverAlt_zh": "木筋屋围着灯火通明的集市，圣诞树上方开出烟花",
+      "role_zh": "设计与开发",
+      "outcome_zh": "六家手作摊位 · 可以点灯的小屋 · 能拍明信片的相机",
+      "medium_zh": "Three.js、六家摊位、一个冬夜"
+    },
+    {
       "slug": "notre-dame",
+      "category": "worlds",
+      "keywords": [
+        "巴黎圣母院",
+        "大教堂",
+        "法国",
+        "建筑",
+        "教堂",
+        "Notre Dame",
+        "Paris",
+        "France",
+        "architecture",
+        "cathedral"
+      ],
       "title": "Notre-Dame",
       "oneLiner": "A quiet first-person walk through Notre-Dame, from the parvis into stained-glass light",
       "featured": false,
@@ -531,6 +2056,12 @@
         "Three.js",
         "Creative Coding"
       ],
+      "tags_zh": [
+        "3D交互",
+        "空间界面",
+        "Three.js",
+        "创意编程"
+      ],
       "links": {
         "demo": "https://notre-dame-presence.vercel.app",
         "caseStudy": "case-studies/notre-dame/index.html"
@@ -541,16 +2072,125 @@
       "role_zh": "设计与开发",
       "outcome_zh": "桌面和触屏都能第一人称漫游 · 玫瑰窗的光与雕塑 · 地图、导览和中英文注释 · 一次艺术研究，不是数字孪生",
       "medium_zh": "Blender、石头、玫瑰窗的光",
-      "tags_zh": [
-        "3D交互",
-        "空间界面",
-        "Three.js",
-        "创意编程"
-      ],
       "demoLabel_zh": "走进圣母院"
     },
     {
+      "slug": "octopus-slap",
+      "category": "games",
+      "keywords": [
+        "章鱼小游戏",
+        "办公室",
+        "下班",
+        "打工人",
+        "解压",
+        "像素",
+        "街机",
+        "滑动",
+        "需求",
+        "pixel art",
+        "arcade",
+        "office",
+        "swipe",
+        "work"
+      ],
+      "title": "Octopus Slap",
+      "oneLiner": "Two octopuses have 40 seconds to swat away a sky full of last-minute requests.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/octopus-slap-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-28",
+      "medium": "Pixel clouds, two octopuses, forty seconds",
+      "outcome": "Tap or sweep across requests · A full-screen special move · A personalised scorecard",
+      "tags": [
+        "Game Design",
+        "3D Interaction",
+        "Interaction Design"
+      ],
+      "tags_zh": [
+        "游戏设计",
+        "3D交互",
+        "交互设计"
+      ],
+      "links": {
+        "caseStudy": "case-studies/octopus-slap/index.html"
+      },
+      "title_zh": "电子扇巴掌｜章鱼小游戏",
+      "oneLiner_zh": "还有 40 秒下班，帮两只章鱼把从天而降的需求扇回去",
+      "coverAlt_zh": "一绿一红两只小章鱼头顶飘着一排排临时需求",
+      "role_zh": "设计与开发",
+      "outcome_zh": "点按与滑动连扫 · 八爪清屏 · 一张带评级和称号的下班诊断书",
+      "medium_zh": "像素云、两只章鱼、四十秒"
+    },
+    {
+      "slug": "open-waters",
+      "category": "worlds",
+      "keywords": [
+        "法国",
+        "巴黎",
+        "开船",
+        "海上",
+        "水面",
+        "日落",
+        "塞纳河",
+        "航行",
+        "挪威",
+        "日本",
+        "Paris",
+        "sailing",
+        "sunset",
+        "boat",
+        "water"
+      ],
+      "title": "Open Waters",
+      "oneLiner": "Steer a wooden boat at golden hour on the Seine, a Norwegian fjord and the Seto Inland Sea",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/open-waters-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-21",
+      "exhibit": true,
+      "medium": "Three.js, a wooden boat, seven minutes of dusk",
+      "outcome": "3 voyages built in code · 7 minutes from golden hour to blue hour · the Seine has no image or audio files, everything is computed in the browser · open source (MIT)",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "WebGL",
+        "Creative Coding"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "WebGL",
+        "创意编程"
+      ],
+      "links": {
+        "demo": "https://seine-golden-hour.vercel.app",
+        "repo": "https://github.com/carpediemzzsssww-cpu/open-waters",
+        "caseStudy": "case-studies/open-waters/index.html"
+      },
+      "title_zh": "开放水域｜塞纳河的黄昏",
+      "oneLiner_zh": "坐上一条小木船，在塞纳河、挪威峡湾和濑户内海上，从黄昏开到蓝调时刻",
+      "coverAlt_zh": "黄昏的塞纳河上，木船上了清漆的船头驶向一座桥，左边远处是埃菲尔铁塔",
+      "role_zh": "设计与开发",
+      "outcome_zh": "三处航区，全部用程序搭建 · 七分钟从黄金时刻走到蓝调时刻 · 塞纳河没有一张图片、一段音频，全在浏览器里现算 · MIT 开源",
+      "medium_zh": "Three.js、一条木船、七分钟的黄昏",
+      "demoLabel_zh": "去塞纳河上看黄昏"
+    },
+    {
       "slug": "pot-pot",
+      "category": "studio",
+      "keywords": [
+        "手作",
+        "陶艺",
+        "陶瓷",
+        "画室",
+        "捏陶",
+        "craft",
+        "pottery",
+        "clay",
+        "still life"
+      ],
       "title": "POT POT",
       "oneLiner": "A tiny still-life studio: pinch pots, glaze them, paint a still life, run a gallery",
       "featured": false,
@@ -567,6 +2207,12 @@
         "Interaction Design",
         "Local-first"
       ],
+      "tags_zh": [
+        "3D交互",
+        "创意编程",
+        "交互设计",
+        "本地优先"
+      ],
       "links": {
         "demo": "https://potpot-wine.vercel.app",
         "caseStudy": "case-studies/pot-pot/index.html"
@@ -577,16 +2223,18 @@
       "role_zh": "设计与开发",
       "outcome_zh": "8 种器形，捏形上釉 · 一幅静物最多 8 只罐子 · 6 位小镇委托人 · 一间间修缮的 3D 展厅",
       "medium_zh": "八种器形、一个太阳、六位小镇委托人",
-      "tags_zh": [
-        "3D交互",
-        "创意编程",
-        "交互设计",
-        "本地优先"
-      ],
       "demoLabel_zh": "推开画室的门"
     },
     {
       "slug": "prd-skill",
+      "category": "tools",
+      "keywords": [
+        "产品需求文档",
+        "写作",
+        "产品经理",
+        "product requirements",
+        "writing"
+      ],
       "title": "AI-First PRD Generator",
       "oneLiner": "A Claude Code skill that writes PRDs optimized for both humans and AI coding agents",
       "featured": false,
@@ -599,6 +2247,11 @@
         "Product Design",
         "Claude Code Skill"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "产品设计",
+        "Claude Code Skill"
+      ],
       "links": {},
       "title_zh": "AI-First PRD 生成器",
       "oneLiner_zh": "写出人和 AI Agent 都能用的 PRD",
@@ -606,7 +2259,266 @@
       "outcome_zh": "14 节 PRD + 交付检查清单，专门防 AI 编程常见坑：断链、漏状态、通用文案、数据孤岛"
     },
     {
+      "slug": "presentation-desk",
+      "category": "research",
+      "keywords": [
+        "演示工作台",
+        "答辩",
+        "汇报",
+        "幻灯片",
+        "复古电脑",
+        "软盘",
+        "桌面",
+        "开源",
+        "演示文稿",
+        "slides",
+        "pitch",
+        "portfolio",
+        "desktop",
+        "floppy disk",
+        "open source"
+      ],
+      "title": "Presentation Desk",
+      "oneLiner": "Give a talk from an old computer. If a question comes up, pop in a floppy disk.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/presentation-desk-cover.webp",
+      "role": "Product Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-13",
+      "medium": "A desktop, ten slides, a floppy drive",
+      "outcome": "A guided talk and a browsable desk · Editable Markdown · An offline HTML file",
+      "tags": [
+        "Product Design",
+        "Interaction Design",
+        "Spatial UI",
+        "Prototyping"
+      ],
+      "tags_zh": [
+        "产品设计",
+        "交互设计",
+        "空间界面",
+        "原型设计"
+      ],
+      "links": {
+        "repo": "https://github.com/carpediemzzsssww-cpu/presentation-desk",
+        "caseStudy": "case-studies/presentation-desk/index.html"
+      },
+      "title_zh": "演示工作台｜Presentation Desk",
+      "oneLiner_zh": "用一台旧电脑做答辩。被问到细节，就往里插一张软盘",
+      "coverAlt_zh": "浅色桌面摆着旧电脑、彩色软盘、光盘和一台掌机",
+      "role_zh": "产品设计与开发",
+      "outcome_zh": "顺序演示和自由翻阅 · Markdown 换稿 · 单个 HTML 离线展示",
+      "medium_zh": "一张书桌、十页演示稿、一个软盘驱动器"
+    },
+    {
+      "slug": "purl-script",
+      "category": "studio",
+      "keywords": [
+        "手作",
+        "编织",
+        "毛线",
+        "针织",
+        "手写字",
+        "文字",
+        "字体",
+        "拆线",
+        "craft",
+        "yarn",
+        "knitting",
+        "handwriting",
+        "lettering",
+        "i-cord"
+      ],
+      "title": "Purl Script",
+      "oneLiner": "Knit a word, tug the loose end and watch the letters come undone.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/purl-script-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-07",
+      "medium": "Two wooden needles, one continuous cord",
+      "outcome": "Chinese and English lettering · Four yarns · A knitted cord you can tug and unravel",
+      "tags": [
+        "Three.js",
+        "Typography",
+        "Physics",
+        "Creative Coding"
+      ],
+      "tags_zh": [
+        "Three.js",
+        "字体排印",
+        "物理模拟",
+        "创意编程"
+      ],
+      "links": {
+        "caseStudy": "case-studies/purl-script/index.html"
+      },
+      "title_zh": "一针一字｜Purl Script",
+      "oneLiner_zh": "织一句话。拉一拉通向线团的那根线，字又一针一针拆了回去",
+      "coverAlt_zh": "米白底布上，两根木针下垂着一行粉色毛线织成的 Love",
+      "role_zh": "设计与开发",
+      "outcome_zh": "中英文手写字 · 四种毛线 · 可以拨弄、拉拽和拆回去的针织绳",
+      "medium_zh": "两根木针、一根不断的线"
+    },
+    {
+      "slug": "qianli-jiangshan",
+      "category": "worlds",
+      "keywords": [
+        "千里江山图",
+        "国风",
+        "山水画",
+        "宋代",
+        "长卷",
+        "landscape",
+        "Chinese painting",
+        "scroll"
+      ],
+      "title": "A Thousand Li of Rivers and Mountains",
+      "oneLiner": "Wang Ximeng's blue-green handscroll as a 3D landscape you can wander, with boats, birds and moonlight",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/qianli-jiangshan-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.10",
+      "date": "2026-10-23",
+      "medium": "Blender, Three.js, mineral blue and green",
+      "outcome": "Modelled in Blender, rendered in Three.js · mineral blue-green, water and waterfalls drawn in shaders · a thin line tracks where you are on the scroll · day and a moonlit night",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Generative Art",
+        "Creative Coding"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "生成艺术",
+        "创意编程"
+      ],
+      "links": {
+        "demo": "https://qianli-jiangshan.vercel.app",
+        "caseStudy": "case-studies/qianli-jiangshan/index.html"
+      },
+      "title_zh": "千里江山图",
+      "oneLiner_zh": "把王希孟的《千里江山图》做成能走进去的三维青绿山水，有行舟、飞鸟和月色",
+      "coverAlt_zh": "青绿色的山峰和小岛从淡色的江面上升起，岛上有瓦屋，倒影落在水里",
+      "role_zh": "设计与开发",
+      "outcome_zh": "Blender 建模，Three.js 渲染 · 青绿矿物色、水面和飞瀑用 Shader 画 · 顶部细线标出你在长卷上的位置 · 日夜切换，入夜有一弯月",
+      "medium_zh": "Blender、Three.js、青绿",
+      "demoLabel_zh": "进入千里江山图"
+    },
+    {
+      "slug": "retro-profile",
+      "category": "studio",
+      "keywords": [
+        "复古",
+        "个人主页",
+        "社交网络",
+        "校园",
+        "贴纸",
+        "头像",
+        "像素",
+        "怀旧",
+        "生成器",
+        "社交媒体",
+        "nostalgia",
+        "social network",
+        "avatar",
+        "stickers",
+        "profile maker"
+      ],
+      "title": "Retro Profile · 2005",
+      "oneLiner": "Make a campus profile, right down to the message someone left on your wall.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/retro-profile-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-11",
+      "medium": "A blue bar, a pixel portrait, a wall",
+      "outcome": "Edit in place · Colours sampled from a photo · 1080 or 1440 px wide PNG",
+      "tags": [
+        "Product Design",
+        "Interaction Design",
+        "Local-first"
+      ],
+      "tags_zh": [
+        "产品设计",
+        "交互设计",
+        "本地优先"
+      ],
+      "links": {
+        "demo": "https://retro-profile-theta.vercel.app/",
+        "caseStudy": "case-studies/retro-profile/index.html"
+      },
+      "title_zh": "2005 个人主页｜Retro Profile",
+      "oneLiner_zh": "做一张 2005 年的校园主页，连朋友留在墙上的话也归你写",
+      "coverAlt_zh": "老式浏览器的蓝色边框里，像素头像和两栏个人资料并排",
+      "role_zh": "设计与开发",
+      "outcome_zh": "原位编辑 · 从照片取色 · 导出 1080 或 1440 像素宽的 PNG",
+      "medium_zh": "蓝色顶栏、像素头像、一面留言墙",
+      "demoLabel_zh": "改一张主页"
+    },
+    {
+      "slug": "rothorn-express",
+      "category": "worlds",
+      "keywords": [
+        "火车",
+        "铁道",
+        "蒸汽列车",
+        "瑞士",
+        "旅行",
+        "冬天",
+        "冬日",
+        "车窗",
+        "灯光",
+        "雪山",
+        "Web Audio",
+        "train",
+        "railway",
+        "travel",
+        "winter",
+        "steam",
+        "window"
+      ],
+      "title": "Rothorn Express",
+      "oneLiner": "Switch off the lamp. Its reflection disappears and the mountains come in.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/rothorn-express-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-10",
+      "medium": "Three.js, a brass lamp, a punched ticket",
+      "outcome": "Three skies · Inside and outside views · Wheels, steam and whistle synthesised live",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Sound Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "声音设计"
+      ],
+      "links": {
+        "caseStudy": "case-studies/rothorn-express/index.html"
+      },
+      "title_zh": "雪国列车｜Rothorn Express",
+      "oneLiner_zh": "关掉桌灯，车窗上的灯影消失了，远处的雪山清楚起来",
+      "coverAlt_zh": "红窗帘之间是雪山，车窗下的木桌上亮着黄铜台灯",
+      "role_zh": "设计与开发",
+      "outcome_zh": "三种天色 · 车厢内外视角 · 实时合成车轮声、排汽声和汽笛声",
+      "medium_zh": "Three.js、黄铜台灯、一张打过孔的车票"
+    },
+    {
       "slug": "rpa-etl-skill",
+      "category": "tools",
+      "keywords": [
+        "工作流",
+        "数据清洗",
+        "机器人",
+        "影刀",
+        "workflow",
+        "data pipeline"
+      ],
       "title": "RPA-ETL Data Pipeline Generator",
       "oneLiner": "A Claude Code skill that generates production-grade data cleaning scripts for RPA workflows",
       "featured": false,
@@ -619,6 +2531,11 @@
         "Automation",
         "Claude Code Skill"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "自动化",
+        "Claude Code Skill"
+      ],
       "links": {},
       "title_zh": "RPA-ETL 数据管线生成器",
       "oneLiner_zh": "给 RPA 工作流自动生成能直接跑的清洗脚本",
@@ -626,7 +2543,70 @@
       "outcome_zh": "支持独立脚本 / RPA 内联两种模式 · 5 级文件读取回退 · 模糊门店匹配 · 标准化 27 字段输出"
     },
     {
+      "slug": "shanghai-elephant-atlas",
+      "category": "games",
+      "keywords": [
+        "城市",
+        "童年",
+        "寻物",
+        "地图",
+        "公园",
+        "梦境",
+        "复兴公园",
+        "childhood",
+        "park",
+        "map",
+        "hidden objects"
+      ],
+      "title": "Shanghai's Elephant Slides",
+      "oneLiner": "Nine elephant slides from Shanghai's parks and housing estates, rebuilt in 3D, with 27 childhood things to find",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/shanghai-elephant-atlas-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-20",
+      "exhibit": true,
+      "medium": "Three.js, nine slides, twenty-seven keepsakes",
+      "outcome": "9 real places modelled from site photos · 27 objects to pick up, turn over and play with · a dream version of every place · a Polaroid camera with JPEG export",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Narrative Design",
+        "Emotional Design",
+        "Game Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "叙事设计",
+        "情感化设计",
+        "游戏设计"
+      ],
+      "links": {
+        "demo": "https://shanghai-elephant-atlas.vercel.app/",
+        "caseStudy": "case-studies/shanghai-elephant-atlas/index.html"
+      },
+      "title_zh": "寻找上海的大象滑梯",
+      "oneLiner_zh": "把上海九处公园和小区里的大象滑梯搬进 3D，找回二十七件童年小物",
+      "coverAlt_zh": "小区游乐场里，两头浅蓝色的大象滑梯面对面，头顶是梧桐树",
+      "role_zh": "设计与开发",
+      "outcome_zh": "9 处真实地点，照着现场照片建模 · 27 件能拿起来翻看、把玩的小物 · 每个地点都有一个梦里的版本 · 拍立得，可导出 JPEG",
+      "medium_zh": "Three.js、九座滑梯、二十七件小物",
+      "demoLabel_zh": "去找大象"
+    },
+    {
       "slug": "shigu",
+      "category": "tools",
+      "keywords": [
+        "古文字",
+        "汉字",
+        "古汉语",
+        "学习",
+        "甲骨文",
+        "Chinese",
+        "paleography",
+        "learning"
+      ],
       "title": "Shigu: Ancient Script Flashcards",
       "oneLiner": "An offline iPhone flashcard app for reading ancient Chinese script before the exam",
       "featured": false,
@@ -640,6 +2620,11 @@
         "Prototyping",
         "Local-first"
       ],
+      "tags_zh": [
+        "产品设计",
+        "原型设计",
+        "本地优先"
+      ],
       "links": {
         "demo": "https://learn-ancient-character.vercel.app",
         "repo": "https://github.com/carpediemzzsssww-cpu/learn-ancient-character",
@@ -650,15 +2635,117 @@
       "coverAlt_zh": "两张手机截图：126 个课堂重点字的首页，和一张古文字识读卡",
       "role_zh": "设计与开发",
       "outcome_zh": "1,218 字 · 126 个课堂重点字带甲骨到篆书的离线字形 · Leitner 间隔重复 · iPhone 离线可用",
-      "tags_zh": [
-        "产品设计",
-        "原型设计",
-        "本地优先"
-      ],
       "demoLabel_zh": "开始识古"
     },
     {
+      "slug": "slime-atelier",
+      "category": "studio",
+      "keywords": [
+        "手作",
+        "捏捏",
+        "解压",
+        "软泥",
+        "黏土",
+        "craft",
+        "tactile",
+        "squishy"
+      ],
+      "title": "Slime Atelier",
+      "oneLiner": "Mix, stir, knead and jar a slime in real 3D. Light pokes spring back, deep dents stay",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/slime-atelier-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-08",
+      "exhibit": true,
+      "medium": "Three.js, one soft body, fourteen toppings",
+      "outcome": "14 toppings, from clay fruit slices to sponge cubes · a closed 3D soft body that keeps dents past its yield point · sound mixed from what is under your finger · jars keep the colours, toppings and shape",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Interaction Design",
+        "Emotional Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "交互设计",
+        "情感化设计"
+      ],
+      "links": {
+        "demo": "https://slime-atelier.vercel.app",
+        "caseStudy": "case-studies/slime-atelier/index.html"
+      },
+      "title_zh": "Slime Atelier｜史莱姆工坊",
+      "oneLiner_zh": "在三维里调色、搅拌、揉捏，再把一团史莱姆装进罐子。轻戳会弹回来，按深了会留下",
+      "coverAlt_zh": "一团粉蓝双色的史莱姆折叠在一起，上面点缀着草莓片、珍珠和彩针",
+      "role_zh": "设计与开发",
+      "outcome_zh": "14 种小料，从软陶水果片到海绵方块 · 闭合的三维软体，超过屈服阈值的压痕会留下 · 声音跟着指下的小料变 · 装罐后颜色、小料和形状都留着",
+      "medium_zh": "Three.js、一团软体、十四种小料",
+      "demoLabel_zh": "做一团史莱姆"
+    },
+    {
+      "slug": "small-worlds-book",
+      "category": "objects",
+      "keywords": [
+        "作品集",
+        "小册子",
+        "翻页",
+        "书本",
+        "相册",
+        "画册",
+        "排版",
+        "跨页",
+        "作品册",
+        "portfolio",
+        "flipbook",
+        "photobook",
+        "zine",
+        "editorial",
+        "bookbinding"
+      ],
+      "title": "Small Worlds",
+      "oneLiner": "Turn through eleven projects, two pages at a time.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/small-worlds-book-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.10",
+      "date": "2026-10-01",
+      "medium": "Eleven works, twenty pages, a centre fold",
+      "outcome": "Paired page layouts · Drag a corner or swipe · Each spread has its own address",
+      "tags": [
+        "Interaction Design",
+        "Typography",
+        "Creative Coding"
+      ],
+      "tags_zh": [
+        "交互设计",
+        "字体排印",
+        "创意编程"
+      ],
+      "links": {
+        "caseStudy": "case-studies/small-worlds-book/index.html"
+      },
+      "title_zh": "小世界｜一本作品小册子",
+      "oneLiner_zh": "把十一件作品装订成一本可以捏着页角翻的小册子",
+      "coverAlt_zh": "摊开的小册子，左页只有两行字，右页铺满莫奈花园",
+      "role_zh": "设计与开发",
+      "outcome_zh": "按跨页编排 · 拖页角或轻扫翻页 · 每组跨页都能直接打开",
+      "medium_zh": "十一件作品、二十页、一道中缝"
+    },
+    {
       "slug": "smart-photo-organizer",
+      "category": "tools",
+      "keywords": [
+        "相册",
+        "照片",
+        "整理",
+        "重复图片",
+        "去重",
+        "duplicates",
+        "library",
+        "photos"
+      ],
       "title": "Smart Photo Organizer — A Failure",
       "oneLiner": "Built an AI photo tool in 2 hours. A user's one question broke it.",
       "featured": false,
@@ -671,6 +2758,11 @@
         "Product Thinking",
         "Reflection"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "产品思维",
+        "复盘"
+      ],
       "links": {
         "demo": "https://photo-organizer-eta.vercel.app"
       },
@@ -680,7 +2772,79 @@
       "outcome_zh": "Python + Qwen 2.5 7B 本地模型 · 感知哈希 · 一次关于「先做完再说」不如「先问用户」的教训"
     },
     {
+      "slug": "somewhere-in-the-universe",
+      "category": "worlds",
+      "keywords": [
+        "宇宙",
+        "太空",
+        "飞船",
+        "观景窗",
+        "太空电梯",
+        "栖居地",
+        "星球",
+        "土星",
+        "轨道港",
+        "科幻",
+        "舷窗",
+        "光圈",
+        "VESSEL OS",
+        "space",
+        "elevator",
+        "the ascent",
+        "the vessel",
+        "the window",
+        "the habitat",
+        "the intelligence",
+        "orbit",
+        "saturn",
+        "sci-fi"
+      ],
+      "title": "Somewhere in the Universe",
+      "oneLiner": "Ride a cable through the clouds and catch a second sunrise from the cabin.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/somewhere-in-the-universe-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-08",
+      "medium": "Five chapters, one cable to orbit",
+      "outcome": "A ship, an observation window, a space elevator, a habitat and VESSEL OS",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Spatial UI",
+        "Interaction Design"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "空间界面",
+        "交互设计"
+      ],
+      "links": {
+        "demo": "https://somewhere-in-the-universe.vercel.app/",
+        "caseStudy": "case-studies/somewhere-in-the-universe/index.html"
+      },
+      "title_zh": "宇宙某处｜Somewhere in the Universe",
+      "oneLiner_zh": "沿着缆绳穿过云层，在舱窗边再看一次日出",
+      "coverAlt_zh": "电梯舱悬在云海上方，阳光沿着远处的地平线亮起来",
+      "role_zh": "设计与开发",
+      "outcome_zh": "飞船、观景窗、太空电梯、栖居地和 VESSEL OS",
+      "medium_zh": "五个章节、一根通往轨道港的缆绳",
+      "demoLabel_zh": "搭乘太空电梯"
+    },
+    {
       "slug": "sound-vending-machine",
+      "category": "objects",
+      "keywords": [
+        "音乐",
+        "自动售货机",
+        "投币",
+        "歌曲",
+        "罐头",
+        "song",
+        "music",
+        "vending"
+      ],
       "title": "Sound Vending Machine",
       "oneLiner": "Drop in a coin, take home a can of music, and leave a song for a stranger",
       "featured": false,
@@ -698,6 +2862,13 @@
         "Interaction Design",
         "Vibe Coding"
       ],
+      "tags_zh": [
+        "3D交互",
+        "创意编程",
+        "音乐发现",
+        "交互设计",
+        "Vibe Coding"
+      ],
       "links": {
         "demo": "https://soundvendingmachine.vercel.app",
         "caseStudy": "case-studies/sound-vending-machine/index.html"
@@ -708,17 +2879,183 @@
       "role_zh": "设计与开发",
       "outcome_zh": "投币与旋钮交互 · 独立设计的音乐罐头 · 隐藏的歌曲互换与罐身创作",
       "medium_zh": "一枚硬币、一个旋钮、一罐音乐",
-      "tags_zh": [
-        "3D交互",
-        "创意编程",
-        "音乐发现",
-        "交互设计",
-        "Vibe Coding"
-      ],
       "demoLabel_zh": "体验 Sound Vending Machine"
     },
     {
+      "slug": "taste",
+      "category": "research",
+      "keywords": [
+        "审美",
+        "设计灵感",
+        "设计资源",
+        "界面设计",
+        "参考",
+        "收藏",
+        "配色",
+        "字体",
+        "导航",
+        "设计训练",
+        "UI",
+        "library",
+        "bookmarks",
+        "typography",
+        "palette",
+        "Elo",
+        "design references"
+      ],
+      "title": "Taste",
+      "oneLiner": "Choose between two designs. Twenty choices later, look at what you kept.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/taste-cover.webp",
+      "role": "Product Design & Development",
+      "time": "2026.07",
+      "date": "2026-07-31",
+      "medium": "A reference library and twenty pairs",
+      "outcome": "62 design resources · Pairwise preference training · Local bookmarks with JSON export",
+      "tags": [
+        "Product Design",
+        "Design Systems",
+        "Interaction Design",
+        "Local-first"
+      ],
+      "tags_zh": [
+        "产品设计",
+        "设计系统",
+        "交互设计",
+        "本地优先"
+      ],
+      "links": {
+        "caseStudy": "case-studies/taste/index.html"
+      },
+      "title_zh": "Taste｜设计参考库",
+      "oneLiner_zh": "两张设计里挑一张。选完二十次，回头看看自己都偏爱些什么",
+      "coverAlt_zh": "浅色的设计资源导航页，分类下按列排着参考网站和短评",
+      "role_zh": "产品设计与开发",
+      "outcome_zh": "62 个设计资源站 · 两两选择的偏好练习 · 本地收藏和 JSON 备份",
+      "medium_zh": "一间参考库、二十组选择"
+    },
+    {
+      "slug": "tearable-almond-blossom",
+      "category": "objects",
+      "keywords": [
+        "梵高",
+        "布料",
+        "窗帘",
+        "撕开",
+        "手势",
+        "花朵",
+        "Van Gogh",
+        "cloth",
+        "curtain",
+        "fabric"
+      ],
+      "title": "Tearable Almond Blossom",
+      "oneLiner": "Pull a sheet of backlit linen until it tears, and Van Gogh's almond blossoms open behind it",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/tearable-almond-blossom-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.11",
+      "date": "2026-11-05",
+      "exhibit": true,
+      "medium": "Three.js, a sheet of linen, Almond Blossom (1890)",
+      "outcome": "A Verlet cloth whose mesh really tears · an almond tree generated in code, with no image assets · each blossom opens as the edge passes it · open source (MIT)",
+      "tags": [
+        "Creative Coding",
+        "Three.js",
+        "Interaction Design",
+        "WebGL",
+        "Physics"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "Three.js",
+        "交互设计",
+        "WebGL",
+        "物理模拟"
+      ],
+      "links": {
+        "demo": "https://tearable-almond-blossom.vercel.app",
+        "repo": "https://github.com/carpediemzzsssww-cpu/tearable_Almond_Blossom",
+        "caseStudy": "case-studies/tearable-almond-blossom/index.html"
+      },
+      "title_zh": "杏花布帘",
+      "oneLiner_zh": "把整页逆光的亚麻帘往下拉，拉到撕开，梵高的杏花在后面一朵朵开",
+      "coverAlt_zh": "米白色的亚麻被撕成一个深深的 V 口，露出青绿底上开着白花的杏枝",
+      "role_zh": "设计与开发",
+      "outcome_zh": "Verlet 布料，网格真的会撕开 · 杏树全部由代码生成，没有一张图片素材 · 布边经过哪里，哪里的花就开 · MIT 开源",
+      "medium_zh": "Three.js、一整页亚麻、《杏花》（1890）",
+      "demoLabel_zh": "拉开布帘"
+    },
+    {
+      "slug": "the-living-opera",
+      "category": "worlds",
+      "keywords": [
+        "巴黎",
+        "法国",
+        "歌剧院",
+        "剧场",
+        "建筑",
+        "剖面",
+        "芭蕾",
+        "舞台",
+        "音乐",
+        "八音盒",
+        "Palais Garnier",
+        "Paris",
+        "France",
+        "architecture",
+        "ballet",
+        "theatre",
+        "stage",
+        "music box"
+      ],
+      "title": "The Living Opera",
+      "oneLiner": "Walk from the red velvet seats to the stage, then lift the roof off the theatre.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/the-living-opera-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-13",
+      "medium": "Three.js, red velvet, two stage sets",
+      "outcome": "Two productions · A walk through the theatre · A section drawing you can take apart",
+      "tags": [
+        "3D Interaction",
+        "Three.js",
+        "Spatial UI",
+        "Creative Coding"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "Three.js",
+        "空间界面",
+        "创意编程"
+      ],
+      "links": {
+        "demo": "https://the-living-opera.vercel.app/",
+        "caseStudy": "case-studies/the-living-opera/index.html"
+      },
+      "title_zh": "加尼叶歌剧院｜The Living Opera",
+      "oneLiner_zh": "从红丝绒座椅间走上舞台，再把整座剧院的穹顶掀起来",
+      "coverAlt_zh": "剧院节目单旁，舞者站在一轮金色月盘下",
+      "role_zh": "设计与开发",
+      "outcome_zh": "夜金和彩笺两套舞美 · 剧院自由步行 · 可逐层拆建的纵剖图",
+      "medium_zh": "Three.js、红丝绒、两套舞美",
+      "demoLabel_zh": "走进剧院"
+    },
+    {
       "slug": "tin",
+      "category": "objects",
+      "keywords": [
+        "铁盒",
+        "收藏",
+        "回忆",
+        "照片",
+        "收纳",
+        "纪念",
+        "keepsakes",
+        "memory box",
+        "photos"
+      ],
       "title": "TIN",
       "oneLiner": "A private tin box for photos, notes, and the little things of your day",
       "featured": false,
@@ -735,6 +3072,12 @@
         "Emotional Design",
         "Local-first"
       ],
+      "tags_zh": [
+        "3D交互",
+        "交互设计",
+        "情感化设计",
+        "本地优先"
+      ],
       "links": {
         "demo": "https://tin-orpin.vercel.app",
         "caseStudy": "case-studies/tin/index.html"
@@ -745,16 +3088,70 @@
       "role_zh": "设计与开发",
       "outcome_zh": "6 类抽屉、40 件原创小物 · 5 套主题 · 照片和字条只存在本机 · 装好的铁盒可导出 PNG",
       "medium_zh": "四十件小物、五套主题、只存在你的设备里",
-      "tags_zh": [
-        "3D交互",
-        "交互设计",
-        "情感化设计",
-        "本地优先"
-      ],
       "demoLabel_zh": "打开铁盒"
     },
     {
+      "slug": "type-slip",
+      "category": "objects",
+      "keywords": [
+        "打字",
+        "纸张",
+        "折纸",
+        "文字",
+        "书写",
+        "飞鸟",
+        "纸鹤",
+        "typewriter",
+        "paper",
+        "origami",
+        "bird"
+      ],
+      "title": "TYPE / SLIP",
+      "oneLiner": "A vintage typewriter. Type a line, tear off the slip, and fold the words into a bird that flies away",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/type-slip-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-05",
+      "medium": "Web Audio, a ribbon, paper birds",
+      "outcome": "Chinese and English input · 3 body colours and 3 ribbons · tear off, save or fold every slip into a paper bird · key sounds synthesized live",
+      "tags": [
+        "Creative Coding",
+        "Interaction Design",
+        "Emotional Design",
+        "Typography"
+      ],
+      "tags_zh": [
+        "创意编程",
+        "交互设计",
+        "情感化设计",
+        "字体排印"
+      ],
+      "links": {
+        "demo": "https://type-slip.vercel.app",
+        "caseStudy": "case-studies/type-slip/index.html"
+      },
+      "title_zh": "飞鸟打字机｜TYPE / SLIP",
+      "oneLiner_zh": "一台复古打字机。打下一句话，撕下纸片，把桌上的字折成鸟，从纸上飞走",
+      "coverAlt_zh": "浅色桌面上一台红色打字机，米白圆键，纸上打着 a little bird, flying home",
+      "role_zh": "设计与开发",
+      "outcome_zh": "支持中英文输入 · 三种机身配色、三种色带 · 每张纸片都能撕下、保存，或折成纸鸟放飞 · 按键声实时合成",
+      "medium_zh": "Web Audio、一条色带、几只纸鸟",
+      "demoLabel_zh": "打一句话"
+    },
+    {
       "slug": "web-design-playground",
+      "category": "research",
+      "keywords": [
+        "网页设计",
+        "审美",
+        "界面",
+        "拆解",
+        "灵感",
+        "UI",
+        "web design",
+        "references"
+      ],
       "title": "Web Design Playground",
       "oneLiner": "50+ UI case studies — exploring how visual language shapes product experience",
       "featured": false,
@@ -767,6 +3164,11 @@
         "Figma",
         "Design Systems"
       ],
+      "tags_zh": [
+        "产品设计",
+        "Figma",
+        "设计系统"
+      ],
       "links": {
         "demo": "https://web-design-playground-nq4f.vercel.app"
       },
@@ -776,7 +3178,67 @@
       "outcome_zh": "50+ 个 UI 案例拆解（持续更新中），慢慢长出自己的设计风格"
     },
     {
+      "slug": "white-trail",
+      "category": "games",
+      "keywords": [
+        "狗拉雪橇",
+        "哈士奇",
+        "雪地",
+        "雪山",
+        "冬天",
+        "冬日",
+        "竞速",
+        "每日挑战",
+        "跑酷",
+        "极光",
+        "Tripo",
+        "dog sled",
+        "sledding",
+        "winter",
+        "racing",
+        "aurora"
+      ],
+      "title": "White Trail",
+      "oneLiner": "Four sled dogs, a frozen lake and a trail of stars to take home.",
+      "featured": false,
+      "coverImage": "assets/project-covers/projects/white-trail-cover.webp",
+      "role": "Design & Development",
+      "time": "2026.12",
+      "date": "2026-12-17",
+      "medium": "Three.js, four dogs, a frozen lake",
+      "outcome": "A 1.2 km run · Full, endless and daily routes · Four dogs to train at camp",
+      "tags": [
+        "Game Design",
+        "Three.js",
+        "3D Interaction"
+      ],
+      "tags_zh": [
+        "游戏设计",
+        "Three.js",
+        "3D交互"
+      ],
+      "links": {
+        "caseStudy": "case-studies/white-trail/index.html"
+      },
+      "title_zh": "雪野疾驰｜White Trail",
+      "oneLiner_zh": "跟四只雪橇犬跑过蓝冰湖，把沿途捡到的星星挂在炉边",
+      "coverAlt_zh": "粉色天光下，四只狗拉着木雪橇跑过映着树林的蓝冰",
+      "role_zh": "设计与开发",
+      "outcome_zh": "全程 1.2 公里 · 全程、无限、每日挑战三种跑法 · 回到营地可以训练四只狗",
+      "medium_zh": "Three.js、四只雪橇犬、一片蓝冰湖"
+    },
+    {
       "slug": "whudo-system",
+      "category": "research",
+      "keywords": [
+        "物联网",
+        "智慧宿舍",
+        "智能家居",
+        "武汉大学",
+        "IoT",
+        "dormitory",
+        "smart home"
+      ],
       "title": "WHUDO System",
       "oneLiner": "A smart dormitory OS designed for four people sharing one space",
       "featured": true,
@@ -789,6 +3251,11 @@
         "AI/ML",
         "Prototyping"
       ],
+      "tags_zh": [
+        "产品设计",
+        "AI/ML",
+        "原型设计"
+      ],
       "links": {
         "demo": "https://whudo-casestudy.vercel.app"
       },
@@ -799,6 +3266,17 @@
     },
     {
       "slug": "wonderpark",
+      "category": "worlds",
+      "keywords": [
+        "游乐园",
+        "灵感",
+        "过山车",
+        "摩天轮",
+        "雪景",
+        "amusement park",
+        "ferris wheel",
+        "roller coaster"
+      ],
       "title": "Idea Wonderpark",
       "oneLiner": "An interactive 3D park for wandering through ideas, experiments, and visual stories",
       "featured": false,
@@ -806,7 +3284,6 @@
       "role": "Design & Development",
       "time": "2026.08",
       "date": "2026-08-26",
-      "exhibit": true,
       "medium": "A low-poly park, day to night, sound",
       "outcome": "A low-poly park with changing light and sound, concept studies, a learning archive, generative visuals, and an abstract globe",
       "tags": [
@@ -815,6 +3292,13 @@
         "Spatial UI",
         "Interaction Design",
         "Generative Art"
+      ],
+      "tags_zh": [
+        "3D交互",
+        "创意编程",
+        "空间界面",
+        "交互设计",
+        "生成艺术"
       ],
       "links": {
         "demo": "https://wonderpark-publiccp4hwz.vercel.app",
@@ -827,17 +3311,21 @@
       "role_zh": "设计与开发",
       "outcome_zh": "低多边形公园 · 光影与声音切换 · 概念案例、学习档案、生成视觉与抽象地球仪",
       "medium_zh": "低多边形公园、从白天到夜晚、声音",
-      "tags_zh": [
-        "3D交互",
-        "创意编程",
-        "空间界面",
-        "交互设计",
-        "生成艺术"
-      ],
       "demoLabel_zh": "逛逛灵感游乐园"
     },
     {
       "slug": "yili-selection-agent",
+      "category": "tools",
+      "keywords": [
+        "智能体",
+        "电商",
+        "需求",
+        "供应链",
+        "市场调研",
+        "sourcing",
+        "ecommerce",
+        "product discovery"
+      ],
       "title": "Yili: Product Selection Agent",
       "oneLiner": "An e-commerce selection agent that reads demand on social media and supply on 1688",
       "featured": false,
@@ -852,6 +3340,12 @@
         "Systems Design",
         "Product Design"
       ],
+      "tags_zh": [
+        "AI/ML",
+        "自动化",
+        "系统设计",
+        "产品设计"
+      ],
       "links": {
         "caseStudy": "case-studies/yili-selection-agent/index.html"
       },
@@ -859,16 +3353,21 @@
       "oneLiner_zh": "电商选品 Agent：读社交媒体上的需求、看 1688 的供给，写一份选品报告",
       "coverAlt_zh": "一粒首页：品牌名、搜索框和推荐品类",
       "role_zh": "产品设计与开发",
-      "outcome_zh": "19 节点 LangGraph Agent · 5 个品类、290 条社交媒体帖子与 344 条 1688 货源 · 181 个测试 · 报告经 SSE 流式生成",
-      "tags_zh": [
-        "AI/ML",
-        "自动化",
-        "系统设计",
-        "产品设计"
-      ]
+      "outcome_zh": "19 节点 LangGraph Agent · 5 个品类、290 条社交媒体帖子与 344 条 1688 货源 · 181 个测试 · 报告经 SSE 流式生成"
     },
     {
       "slug": "yunyou",
+      "category": "tools",
+      "keywords": [
+        "机票",
+        "旅行",
+        "比价",
+        "价格",
+        "行程",
+        "travel",
+        "flights",
+        "airfare"
+      ],
       "title": "Yunyou",
       "oneLiner": "An AI agent that tells you when to buy flights — not just where to search",
       "featured": true,
@@ -880,6 +3379,11 @@
         "AI/ML",
         "Product Design",
         "Prototyping"
+      ],
+      "tags_zh": [
+        "AI/ML",
+        "产品设计",
+        "原型设计"
       ],
       "links": {
         "demo": "https://yunyou.vercel.app"

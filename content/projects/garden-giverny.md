@@ -1,6 +1,8 @@
 ---
 type: project
 slug: garden-giverny
+category: worlds
+keywords: [法国, 吉维尼, 印象派, 种花, 四季, 睡莲, Monet, France, gardening, seasons]
 title: GARDEN
 title_zh: GARDEN｜莫奈花园
 oneLiner: A painterly Giverny-inspired garden to wander, plant, and watch through a year

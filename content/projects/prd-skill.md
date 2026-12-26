@@ -1,6 +1,8 @@
 ---
 type: project
 slug: prd-skill
+category: tools
+keywords: [产品需求文档, 写作, 产品经理, product requirements, writing]
 title: AI-First PRD Generator
 title_zh: AI-First PRD 生成器
 oneLiner: A Claude Code skill that writes PRDs optimized for both humans and AI coding agents

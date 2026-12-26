@@ -1,6 +1,8 @@
 ---
 type: project
 slug: notre-dame
+category: worlds
+keywords: [巴黎圣母院, 大教堂, 法国, 建筑, 教堂, Notre Dame, Paris, France, architecture, cathedral]
 title: Notre-Dame
 title_zh: 巴黎圣母院
 oneLiner: A quiet first-person walk through Notre-Dame, from the parvis into stained-glass light

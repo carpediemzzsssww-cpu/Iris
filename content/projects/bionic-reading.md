@@ -1,6 +1,8 @@
 ---
 type: project
 slug: bionic-reading
+category: research
+keywords: [电子书, 阅读器, 共读, 可读性, ebook, readability, UX]
 title: Bionic Reading - Interaction Concept
 title_zh: 仿生阅读 - 交互概念
 oneLiner: "A 151-response survey uncovered e-book UX pain points, then reimagined the future of reading."

@@ -1,6 +1,8 @@
 ---
 type: project
 slug: whudo-system
+category: research
+keywords: [物联网, 智慧宿舍, 智能家居, 武汉大学, IoT, dormitory, smart home]
 title: WHUDO System
 title_zh: WHUDO 智慧宿舍系统
 oneLiner: A smart dormitory OS designed for four people sharing one space

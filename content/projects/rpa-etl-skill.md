@@ -1,6 +1,8 @@
 ---
 type: project
 slug: rpa-etl-skill
+category: tools
+keywords: [工作流, 数据清洗, 机器人, 影刀, workflow, data pipeline]
 title: RPA-ETL Data Pipeline Generator
 title_zh: RPA-ETL 数据管线生成器
 oneLiner: A Claude Code skill that generates production-grade data cleaning scripts for RPA workflows

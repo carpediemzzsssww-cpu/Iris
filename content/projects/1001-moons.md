@@ -1,6 +1,8 @@
 ---
 type: project
 slug: 1001-moons
+category: games
+keywords: [中秋节, 动画, 月球, 短片, mid-autumn, animation, film, moonlight]
 title: 1001 States of the Moon
 title_zh: 月亮的 1001 种状态
 oneLiner: A Mid-Autumn short made by Claude Opus 5.5, in which a full stop tries fifteen ways to become the moon
@@ -20,8 +22,8 @@ outcome: 16 scenes in a single HTML file · Canvas 2D at 24 fps with 12 fps hand
 outcome_zh: 16 幕，一个 HTML 文件 · Canvas 2D，24 fps 运动叠 12 fps 手绘抖动 · 原创圆舞曲，乐器跟着故事换
 medium: Canvas 2D, 24 fps, an original waltz
 medium_zh: Canvas 2D、24 fps、一首原创圆舞曲
-tags: [Creative Coding, Narrative Design, Generative Art]
-tags_zh: [创意编程, 叙事设计, 生成艺术]
+tags: [Creative Coding, Narrative Design, Generative Art, Canvas 2D]
+tags_zh: [创意编程, 叙事设计, 生成艺术, Canvas 2D]
 storyPage: true
 linkCaseStudy: case-studies/1001-moons/index.html
 linkDemo: https://1001moons.vercel.app

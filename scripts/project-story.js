@@ -1,5 +1,16 @@
 (function () {
     'use strict';
+    // Return to the actual catalogue selection. The footer still opens the full archive.
+    const back = document.querySelector('.story-back');
+    if (back && document.referrer) {
+        const source = new URL(document.referrer);
+        const archive = new URL(back.href);
+        if (source.origin === archive.origin && source.pathname === archive.pathname && source.search) {
+            back.href = source.href;
+            back.dataset.en = '← Results';
+            back.dataset.zh = '← 返回筛选结果';
+        }
+    }
     function setLanguage(language, persist) {
         const lang = language === 'zh' ? 'zh' : 'en';
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';

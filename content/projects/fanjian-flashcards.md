@@ -1,6 +1,8 @@
 ---
 type: project
 slug: fanjian-flashcards
+category: tools
+keywords: [繁简, 汉字, 记忆, 复习, 闪卡, Chinese, spaced repetition]
 title: Traditional → Simplified Flashcards
 title_zh: 繁→简字卡
 oneLiner: Offline spaced-repetition flashcards for 450 traditional–simplified character pairs

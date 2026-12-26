@@ -1,6 +1,8 @@
 ---
 type: project
 slug: netease-hi-echo-research
+category: research
+keywords: [网易, 口语, 语音, 学习, 英语, English learning, pronunciation, UX]
 title: NetEase Hi Echo — User Research
 title_zh: 网易有道 Hi Echo — 用户研究
 oneLiner: Led a 17-person team to understand what AI English learners actually need

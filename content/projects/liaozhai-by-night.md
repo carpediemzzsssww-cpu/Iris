@@ -1,12 +1,14 @@
 ---
 type: project
 slug: liaozhai-by-night
+category: games
+keywords: [聊斋志异, 志怪, 灯笼, 国风, 古卷, ghost stories, lantern, folklore]
 title: Night Walk in Liaozhai
 title_zh: 夜行聊斋
 oneLiner: Carry a lantern into a night-time scroll painting and meet its strange tales
 oneLiner_zh: 你误入一幅夜色古卷，提灯而行，在三卷画里遇见九段奇遇
 featured: false
-exhibit: true
+exhibit: false
 coverImage: assets/project-covers/projects/liaozhai-by-night-cover.webp
 coverAlt: The opening scroll, with a vertical Chinese title over a red sun and a crowd of painted figures
 coverAlt_zh: 卷首：红日前竖排的「夜行聊斋」，下方是一众画中人物

@@ -1,79 +1,60 @@
-# Projects 内容源
+# Projects 作品目录
 
-这个文件夹是 Projects 页的**内容源**。每个 `.md` 文件 = 网站上的一张项目卡。
-`_template-*.md` 是模板，不会被发布（以下划线开头的文件会被 build 脚本跳过）。
+每件作品对应一个 Markdown 文件。网站从文件头读取卡片信息，用正文生成中英文介绍页。文件名、`slug` 和介绍页目录名要一致。文件名以下划线开头的模板会跳过。
 
----
+## 新增作品
 
-## 最快添加一个项目
+1. 复制 [_template-project.md](_template-project.md)，把文件名改为作品的英文短名。可参考 [一点雨](a-little-rain.md)。
+2. 填写标题、短句、时间、角色、材料、体验要点和两段语言版本的正文。封面优先选作品本身的画面，放在 `assets/project-covers/projects/`，建议 1160 × 725 的 WebP，控制在 500 KB 内。
+3. 选一个主分类，再填标签和补充检索词。同一作品有网页版、移动版或归档副本时，尽量合并在同一条里。
+4. 在仓库根目录构建并预览。中文标题增加新字时，用装有原字体、fonttools 和 brotli 的环境更新字体子集。
 
-```bash
-# 1. 从模板复制
-cp content/projects/_template-project.md content/projects/my-new-thing.md
-
-# 2. 改 frontmatter（slug 必须唯一，建议跟文件名一致）
-
-# 3. 一条命令发布
-./publish-content.sh
+```sh
+node scripts/build-showcase.js
+python3 scripts/subset-fonts.py
+python3 -m http.server --bind localhost
 ```
 
-1–2 分钟后网站上就能看到。
+在本地服务器打开 `/projects.html`，检查封面、两种语言、筛选和体验入口。构建会更新卡片 JSON 与介绍页，直接改生成文件会在下次构建时丢失。
 
----
+## 分类和检索
 
-## Frontmatter 字段速查
+| category | 主分类 | 按访客在作品中做的事选择 |
+| --- | --- | --- |
+| worlds | 小世界 | 进入一个地方，漫游或搭建场景 |
+| games | 游戏与故事 | 跑完一局、调查线索、跟随故事 |
+| objects | 互动器物 | 拿起一件物品，试它的动作和声音 |
+| studio | 创作工具 | 做一件自己的作品，保存或带走 |
+| tools | AI 与效率 | 用工具和自动化完成任务 |
+| research | 设计与研究 | 查看研究、设计探索或演示方法 |
 
-| 字段 | 必填 | 说明 |
-|------|------|------|
-| `type` | ✓ | 固定写 `project` |
-| `slug` | ✓ | 唯一 ID，跟文件名一致 |
-| `title` | ✓ | 项目名 |
-| `oneLiner` | ✓ | 一句话简介（<= 90 字符最好） |
-| `role` | ✓ | 你的角色 |
-| `time` | ✓ | 项目时间。格式建议 `2026.03` 或 `2024.06 – 2025.03`（影响排序） |
-| `date` |  | 精确到日，eg `2026-09-27`。只用于排序（同一个月的项目靠它分先后），页面上不显示 |
-| `outcome` | ✓ | 成果/数据。包含数字时会被 impact 排序识别 |
-| `tags` | ✓ | 标签数组，eg `[AI/ML, Product Design]`（决定 tag filter 出现项） |
-| `featured` |  | `true` 在 Impact / Technical 排序里置顶，并带高亮边框；默认的 Latest 不置顶 |
-| `coverImage` |  | 封面路径，eg `assets/project-covers/projects/xxx.webp`，留空则用无图样式 |
-| `linkDemo` |  | 主链接（demo/case study/PDF） |
-| `linkRepo` |  | GitHub 链接 |
-| `linkFigma` |  | Figma 链接 |
-| `linkCaseStudy` |  | 站内项目介绍；有值时卡片优先进入这里，介绍页再提供 demo / GitHub 链接 |
-| `storyPage` |  | `true` 从此 Markdown 的双语正文生成项目介绍页 |
+- `category` 决定主分类，每件作品只计一次。分类顺序和双语名称来自 [projects-ui.json](../projects-ui.json) 中的 `category.*`。
+- `tags` 用已有英文标签，如 `[3D Interaction, Three.js, Sound Design]`。目录和详情页共用翻译表中的 `tag.*`，新增标签时在表里补上中英文即可。旧稿里的 `tags_zh` 可以省略。
+- `keywords` 存中英文别名、地点、物件和主题，如 `[雪夜, 旋转木马, 发条, carousel, winter]`。这些词只参与搜索，也会随站点内容公开。
+- 搜索覆盖两种语言的标题、简介、材料、体验要点、角色、日期、分类、标签和补充词。空格分隔的词和多个标签会取交集。分类旁的数字表示满足当前搜索和标签的作品数。
+- 筛选网址可以收藏或分享，如 [小世界里的巴黎](../../projects.html?category=worlds&q=Paris)。清空筛选会保留排序。
 
-### 项目介绍页
+## 卡片和介绍页
 
-新增项目可设置 `storyPage: true` 和 `linkCaseStudy: case-studies/<slug>/index.html`，文件名必须为 `<slug>.md`。
-在 frontmatter 之后依次填写 `## English` 和 `## 中文` 两节完整介绍；支持分段与 `**加粗**`。
-`node scripts/build-showcase.js` 同时生成卡片 JSON 和双语静态介绍页，英文默认展示；生成后的 HTML 不直接编辑。
-`demoLabel` / `demoLabel_zh` 可自定义体验按钮，`tags_zh` 可提供中文标签。
-没有真实 demo 地址时省略 `linkDemo`，介绍页不显示虚假体验按钮。
+| 字段 | 说明 |
+| --- | --- |
+| type、slug | 必填。类型固定为 `project`，短名唯一 |
+| title、oneLiner | 必填。项目名和卡片短句。英文短句尽量在 90 个字符内 |
+| category、tags、keywords | 必填。主分类、筛选标签和补充检索词 |
+| time、date | `time` 必填，年月加引号，如 `"2026.10"`。可选的 `date` 使用 YYYY-MM-DD，供同月排序 |
+| role、outcome | 必填。自己的工作和可核实的成果或体验细节 |
+| medium | 标题下的材料说明。留空时取前三个标签 |
+| coverImage、coverAlt、coverWidth、coverHeight | 图片路径、替代文字和实际宽高。无图时用文字卡 |
+| exhibit | 有封面且为 `true` 的作品进入首页展线，其他作品仍在 Projects 中 |
+| featured | 影响力和技术排序优先显示的项目。最新排序仍按时间排列 |
+| storyPage、linkCaseStudy | 启用双语故事页时设为 `true` 和 `case-studies/<slug>/index.html`，并保留正文的 `## English` 与 `## 中文` |
+| linkDemo、demoLabel | 体验地址和按钮文案。未上线、需要权限或限私下分享时省略 |
+| linkRepo、linkFigma | 可公开查看的源码或设计稿。故事页提供体验与源码按钮 |
 
-`publish-content.sh` 只暂存 `content/` 内容。更新介绍页时，还需在运行它之前执行
-`node scripts/build-showcase.js`，并用 `git add case-studies/<slug>/index.html` 暂存对应生成页；
-若新增或更换封面，也要暂存对应的 `assets/` 图片，确保正文、卡片与图片一起发布。
+标题、短句、角色、体验要点、材料、图片说明和按钮文案用 `_zh` 后缀填写中文版。正文支持分段和 `**加粗**`。
 
-### 双语（可选）
+## 批量整理
 
-任何字段加 `_zh` 后缀就是中文版本：
-`title_zh`、`oneLiner_zh`、`role_zh`、`outcome_zh`。
-网站切换到中文时自动使用；缺失则 fallback 英文。
+构建之后运行 `node scripts/copy-deck.js projects`，在根目录生成按分类排列的本地项目清单。点项目名可编辑源文件。只改清单里的中英文短句时，用 `node scripts/copy-deck.js apply 项目清单.md` 写回，再重新构建。再次导出会替换上次的清单，先保存尚未回写的改动。全站的文案清单仍用原来的 `export` 命令单独管理。
 
----
-
-## 常见坑
-
-- **YAML 里有冒号**：值用双引号包起来，eg `outcome: "React + Doubao API · deployed"`
-- **slug 冲突**：会悄悄覆盖前一个，build 不会报错——请自己保证唯一
-- **tags 写法**：内联数组 `[a, b]` 或块列表（下划线缩进 2 空格开头）。避免引号嵌套
-- **cover 图格式**：优先 WebP，退化用 JPG。图片大小控制在 500 KB 以内
-
----
-
-## 排序规则
-
-Projects 页的排序（Latest / Impact / Technical）在浏览器端算，跟文件顺序无关。
-默认的 Latest 只看时间，越新越前：有 `date` 的按日期排，没有的按 `time` 里最晚的年月排；同一时间再按 impact 分。
-Impact / Technical 会先把 `featured` 项目放在最前。
-Build 脚本只保证 JSON 输出稳定——按 `slug` 字母序或显式 `order` 字段。
+发布前一并检查源文件、生成页、图片、字体和筛选脚本的变更。`publish-content.sh` 会直接推送，且暂存范围只覆盖部分内容文件。

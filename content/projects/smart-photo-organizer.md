@@ -1,6 +1,8 @@
 ---
 type: project
 slug: smart-photo-organizer
+category: tools
+keywords: [相册, 照片, 整理, 重复图片, 去重, duplicates, library, photos]
 title: Smart Photo Organizer — A Failure
 title_zh: 智能照片整理器 — 一次失败
 oneLiner: "Built an AI photo tool in 2 hours. A user's one question broke it."

@@ -22,9 +22,13 @@ const PROJECTS_SRC = path.join(ROOT, 'content', 'projects');
 const AI_LAB_SRC = path.join(ROOT, 'content', 'ai-lab');
 const PROJECTS_OUT = path.join(ROOT, 'content', 'projects-data.json');
 const AI_LAB_OUT = path.join(ROOT, 'content', 'ai-lab-data.json');
+const labels = require('../content/projects-ui.json').translations;
+const categories = Object.fromEntries(Object.entries(labels)
+    .filter(([key]) => key.startsWith('category.'))
+    .map(([key, value]) => [key.slice('category.'.length), value]));
 
 const REQUIRED = {
-    project: ['slug', 'title', 'oneLiner', 'role', 'time', 'outcome', 'tags'],
+    project: ['slug', 'title', 'oneLiner', 'role', 'time', 'outcome', 'tags', 'category', 'keywords'],
     gallery: ['id', 'title', 'goal', 'prompt', 'model', 'date', 'image'],
     idea:    ['id', 'title', 'content', 'tags', 'date'],
 };
@@ -60,6 +64,8 @@ function collectLinks(fm) {
 function shapeProject(fm) {
     const out = withZh(fm, {
         slug: fm.slug,
+        category: fm.category,
+        keywords: fm.keywords,
         title: fm.title,
         oneLiner: fm.oneLiner,
         featured: Boolean(fm.featured),
@@ -73,6 +79,7 @@ function shapeProject(fm) {
         ...(fm.medium ? { medium: fm.medium } : {}),
         outcome: fm.outcome,
         tags: fm.tags,
+        tags_zh: fm.tags.map(tag => labels['tag.' + tag].zh),
         links: collectLinks(fm),
     });
     return out;
@@ -127,6 +134,7 @@ function parseFile(dir, file) {
 
 function buildProjects(errors) {
     const projects = [];
+    const slugs = new Set();
     for (const file of readDir(PROJECTS_SRC)) {
         try {
             const fm = parseFile(PROJECTS_SRC, file);
@@ -134,6 +142,26 @@ function buildProjects(errors) {
                 throw new Error(`${file}: content/projects/ expects type: project (got "${fm.type}")`);
             }
             validate(fm, file);
+            if (slugs.has(fm.slug) || file !== fm.slug + '.md') {
+                throw new Error(`${file}: expected a unique slug matching the filename`);
+            }
+            slugs.add(fm.slug);
+            if (!Object.hasOwn(categories, fm.category)) {
+                throw new Error(`${file}: unknown category "${fm.category}"`);
+            }
+            for (const field of ['tags', 'keywords']) {
+                const values = fm[field];
+                if (!Array.isArray(values) || values.some(v => !v.trim()) ||
+                    new Set(values.map(v => v.toLowerCase())).size !== values.length) {
+                    throw new Error(`${file}: ${field} must be a list of distinct, non-empty terms`);
+                }
+            }
+            for (const tag of fm.tags) {
+                if (!labels['tag.' + tag]?.zh) throw new Error(`${file}: add "${tag}" to projects-ui.json`);
+            }
+            if (fm.tags_zh && (!Array.isArray(fm.tags_zh) || fm.tags_zh.length !== fm.tags.length)) {
+                throw new Error(`${file}: tags_zh and tags must match in length`);
+            }
             projects.push({ shape: shapeProject(fm), order: typeof fm.order === 'number' ? fm.order : Infinity });
         } catch (err) {
             errors.push('  - ' + err.message);
@@ -190,7 +218,7 @@ function main() {
     }
 
     buildProjectStories();
-    fs.writeFileSync(PROJECTS_OUT, JSON.stringify({ projects }, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(PROJECTS_OUT, JSON.stringify({ categories, projects }, null, 2) + '\n', 'utf8');
     fs.writeFileSync(AI_LAB_OUT, JSON.stringify(aiLab, null, 2) + '\n', 'utf8');
 
     console.log(`Built ${PROJECTS_OUT}`);

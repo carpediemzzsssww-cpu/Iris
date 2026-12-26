@@ -1,6 +1,8 @@
 ---
 type: project
 slug: birthday-stays-open
+category: worlds
+keywords: [礼物, 生日, 纪念, 小屋, celebration, cottage, gift]
 title: Birthday Stays Open
 title_zh: 生日不打烊
 oneLiner: A cozy 3D birthday room made for a friend, where little discoveries lead to a wish

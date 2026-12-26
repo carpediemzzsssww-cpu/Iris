@@ -1,6 +1,8 @@
 ---
 type: project
 slug: ancient-char-lookup
+category: tools
+keywords: [古汉语, 文字学, 甲骨文, 汉字, 字形, etymology, oracle bone]
 title: Ancient Char Lookup
 title_zh: 古文字字源工具
 oneLiner: "CLI + Web tool for ancient Chinese script lookup — printable Oracle/Bronze/Seal comparison tables"

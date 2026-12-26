@@ -1,6 +1,8 @@
 ---
 type: project
 slug: tin
+category: objects
+keywords: [铁盒, 收藏, 回忆, 照片, 收纳, 纪念, keepsakes, memory box, photos]
 title: TIN
 title_zh: TIN｜把你的日常装进去
 oneLiner: A private tin box for photos, notes, and the little things of your day

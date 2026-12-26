@@ -3,6 +3,7 @@
 // Copy deck: the site's copy in one Markdown file, in page order, for editing by hand.
 //
 //   node scripts/copy-deck.js export [file]   write the deck (default: 文案清单.md, git-ignored)
+//   node scripts/copy-deck.js projects [file]  group every card by category (default: 项目清单.md)
 //   node scripts/copy-deck.js apply [file]    write the edits back to content/*.json and
 //                                             content/projects/*.md, and list what changed
 //
@@ -454,6 +455,35 @@ function exportDeck(file) {
     console.log(`Wrote ${count} entries to ${path.relative(process.cwd(), file) || file}`);
 }
 
+// A separate project deck keeps the curated home gallery and the full catalogue independent.
+function exportProjects(file) {
+    const { projects, categories } = JSON.parse(fs.readFileSync(path.join(CONTENT, 'projects-data.json'), 'utf8'));
+    const out = ['# Iris · 项目清单', '',
+        `共 ${projects.length} 件作品，${projects.filter(p => p.exhibit).length} 件在首页展出。每类按制作时间倒序排列。`,
+        '', '点标题可打开项目源文件，修改分类、关键词、链接和故事正文。只改卡片短句时，也可以直接编辑下面的 EN 和中文两行，保留编号。再次导出会覆盖这份清单，请先回写修改。', '',
+        '回写短句用 `node scripts/copy-deck.js apply 项目清单.md`，更新页面用 `node scripts/build-showcase.js`。', '',
+        '[维护说明](content/projects/README.md)', ''];
+    for (const [key, label] of Object.entries(categories)) {
+        const works = projects.filter(p => p.category === key)
+            .sort((a, b) => dateKey(b) - dateKey(a) || b.slug.localeCompare(a.slug));
+        out.push(`## ${label.zh} · ${works.length} 件`, '');
+        for (const p of works) {
+            const links = [];
+            if (p.links.caseStudy) links.push(`[介绍](${p.links.caseStudy})`);
+            if (p.links.demo) links.push(`[打开作品](${p.links.demo})`);
+            if (p.links.repo) links.push(`[源码](${p.links.repo})`);
+            if (p.coverImage) links.push(`[封面](${p.coverImage})`);
+            if (p.exhibit) links.push('首页展品');
+            out.push(`### [${p.title_zh || p.title}](content/projects/${p.slug}.md) · ${p.time}`, '',
+                links.join(' · '), '', `**标签**　${p.tags_zh.join(' / ')}`, '',
+                `**检索词**　${p.keywords.join('、')}`, '',
+                '`#work:' + p.slug + ':oneLiner`', '- EN: ' + p.oneLiner, '- 中文: ' + (p.oneLiner_zh || ''), '');
+        }
+    }
+    fs.writeFileSync(file, out.join('\n'));
+    console.log(`Wrote ${projects.length} projects to ${path.relative(process.cwd(), file)}`);
+}
+
 // ---------- Apply ----------
 
 function parseDeck(text) {
@@ -622,8 +652,9 @@ function syncMarkupFallbacks(edits, warnings) {
 const [command, fileArg] = process.argv.slice(2);
 const file = fileArg ? path.resolve(fileArg) : DEFAULT_FILE;
 if (command === 'export') exportDeck(file);
+else if (command === 'projects') exportProjects(fileArg ? file : path.join(ROOT, '项目清单.md'));
 else if (command === 'apply') applyDeck(file);
 else {
-    console.log('Usage: node scripts/copy-deck.js export|apply [file]');
+    console.log('Usage: node scripts/copy-deck.js export|projects|apply [file]');
     process.exit(1);
 }

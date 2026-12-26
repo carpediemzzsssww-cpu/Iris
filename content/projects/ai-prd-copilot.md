@@ -1,6 +1,8 @@
 ---
 type: project
 slug: ai-prd-copilot
+category: tools
+keywords: [产品需求文档, 产品经理, 写作, requirements, writing, copilot]
 title: AI PRD Copilot
 title_zh: AI PRD Copilot
 oneLiner: "An AI Copilot that helps product managers think, not just write"

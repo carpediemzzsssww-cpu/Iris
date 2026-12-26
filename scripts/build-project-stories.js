@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { parseFrontmatter } = require('./lib/frontmatter');
+const labels = require('../content/projects-ui.json').translations;
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://carpediemzzsssww-cpu.github.io/Iris/';
 
@@ -34,7 +35,7 @@ function externalLink(url, label, primary) {
 function localizedStory(fm, story, lang) {
     const zh = lang === 'zh';
     const t = key => zh && fm[key + '_zh'] ? fm[key + '_zh'] : fm[key];
-    const tags = t('tags');
+    const tags = zh ? fm.tags.map(tag => labels['tag.' + tag]?.zh || tag) : fm.tags;
     const media = fm.coverImage ? `<figure class="story-media"><img src="../../${escapeHTML(fm.coverImage)}" alt="${escapeHTML(t('coverAlt') || t('title'))}" width="${Number(fm.coverWidth) || 1600}" height="${Number(fm.coverHeight) || 1000}" decoding="async"></figure>` : '';
     return `<article data-story-language="${lang}" lang="${zh ? 'zh-CN' : 'en'}"${zh ? ' hidden' : ''}>
         <header class="story-header">

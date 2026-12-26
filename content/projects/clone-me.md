@@ -1,6 +1,8 @@
 ---
 type: project
 slug: clone-me
+category: tools
+keywords: [数字人, 聊天, 分身, digital twin, chatbot, persona]
 title: Clone Me — AI Digital Twin Builder
 title_zh: Clone Me — AI 数字分身生成器
 oneLiner: A Claude Code skill that generates personalized AI chatbots from your identity materials

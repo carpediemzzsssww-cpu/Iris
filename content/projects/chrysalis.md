@@ -1,6 +1,8 @@
 ---
 type: project
 slug: chrysalis
+category: tools
+keywords: [日记, 情绪, 总结, journal, diary, reflection]
 title: Chrysalis
 title_zh: Chrysalis
 oneLiner: "A butterfly-themed mobile journaling PWA built for daily reflection — private, local-first, and AI-powered"

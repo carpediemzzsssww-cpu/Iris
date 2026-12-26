@@ -1,6 +1,8 @@
 ---
 type: project
 slug: pot-pot
+category: studio
+keywords: [手作, 陶艺, 陶瓷, 画室, 捏陶, craft, pottery, clay, still life]
 title: POT POT
 title_zh: POT POT｜罐罐
 oneLiner: "A tiny still-life studio: pinch pots, glaze them, paint a still life, run a gallery"

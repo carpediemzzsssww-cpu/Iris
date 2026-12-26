@@ -1,6 +1,8 @@
 ---
 type: project
 slug: yili-selection-agent
+category: tools
+keywords: [智能体, 电商, 需求, 供应链, 市场调研, sourcing, ecommerce, product discovery]
 title: "Yili: Product Selection Agent"
 title_zh: 一粒 · 选品 Agent
 oneLiner: An e-commerce selection agent that reads demand on social media and supply on 1688

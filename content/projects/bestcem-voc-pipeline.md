@@ -1,6 +1,8 @@
 ---
 type: project
 slug: bestcem-voc-pipeline
+category: tools
+keywords: [用户反馈, 数据清洗, 客户之声, ETL, feedback, voice of customer]
 title: VOC Data Pipeline
 title_zh: VOC 数据管线
 oneLiner: Automated data collection and cleaning across 9 platforms for enterprise customer insights
